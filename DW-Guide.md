@@ -61,7 +61,8 @@ Greenplum is weird. It isn't AWS and it isn't a fancy expensive system a company
   create table dev.my_fake_claims_table_er_visits as
   select uth_member_id
    from data_warehouse.claim_detail
-   where revenue_cd = '0450';
+   where revenue_cd = '0450'
+   distributed by (uth_member_id);
 
 select *
   from dev.my_fake_enrollment_table a
