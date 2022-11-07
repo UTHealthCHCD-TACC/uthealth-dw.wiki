@@ -81,7 +81,7 @@ something is wrong with your query, and you will sit there wondering why it does
 
 One of the best things about PostgresSQL is the little functions that make code a LOT easier to run. Such as casting variables. Instead of CAST(var as int), you can do var::int or var::text.
 
-If you read the documentation, you would learn these things. Also great are the data functions.
+If you read the documentation, you would learn these things. Also great are the date functions. Read more 
 
 ### Viewing Activity
 
