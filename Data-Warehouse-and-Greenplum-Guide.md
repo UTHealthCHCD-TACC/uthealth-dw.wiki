@@ -86,6 +86,30 @@ join dev.blah_blah_blah b
 ```
 something is wrong with your query, and you will sit there wondering why it doesn't work. Thinks about how to make your tables fast. You are querying BILLIONS of claims and Greenplum is a fast database, but you have to help it out!
 
+### Making Tables 
+
+If you are new to the uthealth database, you will most likely be using the dev schema. This is the place where you will store all your temporary tables. Please note, the word temporary implies that it goes away, and dev gets VERY FULL and space is limited, so please delete your tables when you are done with them. If you have a script with 
+```sql
+dev.my_working_temp1
+dev.my_working_temp2
+dev.my_working_temp3
+dev.tableiactuallyneed
+```
+after you make your final table, remember to 
+```sql
+drop table if exists dev.my_working_temp1;
+drop table if exists dev.my_working_temp2;
+drop table if exists dev.my_working_temp2;
+```
+If you put it in the script... we won't have to bother you about it later! Everyone is happy. 
+
+If you are making a table other people will need to access, you have to make sure grant them access. For example, if I'm making something in the tableau schema, I need to:
+```sql 
+grant permissions ..... on .... to uth_analyst;
+```
+
+
+
 ### Syntactic Sugar
 
 One of the best things about PostgresSQL is the little functions that make code a LOT easier to run. Such as casting variables. Instead of CAST(var as int), you can do var::int or var::text.
