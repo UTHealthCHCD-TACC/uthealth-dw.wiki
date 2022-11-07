@@ -116,6 +116,6 @@ USING RSTUDIOAPI (asks for password every time but requires no setup)
 #Note that the required packages are RPostgres and DBI
 #Keyring and rstudioapi are used for password management
 #You should NEVER hard-code a password into any document!
-
+```
 
 ### Python
