@@ -179,7 +179,7 @@ dbGetQuery(tac, 'select * from dev.test_table;')
 dbExecute(tac, 'insert into dev.test_table ...;')
 
 #write a dataframe from R to a table
-dbWriteTable(tac, SQL("dev.test_table"), my_dateframe)
+dbWriteTable(tac, SQL("dev.test_table"), my_dataframe)
 #note that use of the SQL function allows writing a table to a specific schema
 #omitting it writes the table to to the default schema, which is gis
 
