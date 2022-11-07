@@ -4,12 +4,13 @@
 
 CHCD uses a data warehousing tool at TACC called [Greenplum](https://greenplum.docs.pivotal.io/6-20/main/index.html) which uses PostgresSQL. You can read about it here. Greenplum has some quicks that other databases do not. It uses PostgresSQL version 9.4. I STRONGLY suggest you read the [documentation](https://www.postgresql.org/docs/9.4/)! Yet again, please read the documentation. If you haven't read the documentation, please go read it. If you don't think you need to read documentation or read tutorials, you are mistaken. If you read manuals and documentation and read tutorials, people will think you're smart. Don't you want that? If you haven't read 3-5 posts or questions about SQL or Python or whatever a week, you're either a super programmer and should go work at Amazon.com or you could maybe do your job better. Learning about work is part of your work! Using the data_warehouse / the rest of Greenplum can be very powerful, but you need to know the quirks, otherwise you will sit there wondering why this isn't as fast as that other database you used.
 
-### Learn more about PostgresSQL
+### Learn more about PostgresSQL (free)
 
 * [Offical documentation](https://www.postgresql.org/docs/9.4/index.html)
 * [PgExercises](https://pgexercises.com/)
 * [PostgresSQL Tutorial Dot Com](https://www.postgresqltutorial.com/)
 * [This Youtube Course With Advanced Stuff and a Guy Who Loves Star Wars](https://www.youtube.com/playlist?list=PL1XF9qjV8kH12PTd1WfsKeUQU6e83ldfc)
+* [Coursera (free)](https://www.coursera.org/specializations/postgresql-for-everybody#courses_
 * [UTHealth Free Linked In Learning Courses](https://med.uth.edu/blog/2020/03/24/uthealth-launches-linkedin-learning/)
 
 ### PostgresSQL Quirks
