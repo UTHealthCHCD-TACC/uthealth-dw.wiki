@@ -89,12 +89,12 @@ something is wrong with your query, and you will sit there wondering why it does
 ### Making Tables 
 
 If you are new to the uthealth database, you will most likely be using the dev schema. This is the place where you will store all your temporary tables. Please note, the word temporary implies that it goes away, and dev gets VERY FULL and space is limited, so please delete your tables when you are done with them. If you have a script with 
-```sql
+`
 dev.my_working_temp1
 dev.my_working_temp2
 dev.my_working_temp3
 dev.tableiactuallyneed
-```
+`
 after you make your final table, remember to 
 ```sql
 drop table if exists dev.my_working_temp1;
