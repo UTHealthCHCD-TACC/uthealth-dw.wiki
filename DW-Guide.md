@@ -168,7 +168,7 @@ tac <- dbConnect(RPostgres::Postgres(),
 
 ```
 
-##### Useful DBI functions: (full documentation here [https://dbi.r-dbi.org/reference/])
+##### Useful DBI functions: (full documentation [here](https://dbi.r-dbi.org/reference/))
 
 ```R
 
