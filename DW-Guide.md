@@ -115,9 +115,9 @@ Stat programs are great for doing statistics, not processing giant amounts of da
 
 ### R
 
-These instructions presuppose that you have an account set up with TACC and have access to the SPH servers (4, 5, and 6). This code MUST be run from an R session on one of the servers, or else connection will not succeed.
+These instructions presuppose that you have an account set up with [TACC](https://portal.tacc.utexas.edu/) and have access to the SPH servers (4, 5, and 6). This code MUST be run from an R session on one of the servers, or else connection will not succeed.
 
-The required packages for connecting to data_warehouse in R are [RPostgres](https://cran.r-project.org/web/packages/RPostgres/index.html) (for creating the connection) and [DBI](https://dbi.r-dbi.org/) (for server communication functions), but an important consideration is password management. You should NEVER hard-code your password into any document, including code! Note that the code below uses pacman for easy package management.
+The required packages for connecting to data_warehouse in R are [RPostgres](https://cran.r-project.org/web/packages/RPostgres/index.html) (for creating the connection) and [DBI](https://dbi.r-dbi.org/) (for server communication functions), but an important consideration is password management. You should NEVER hard-code your password into any document, including code! Note that the code below uses [pacman](https://cran.r-project.org/web/packages/pacman/index.html) for easy package management.
 
 Here are two options for password management:
 
