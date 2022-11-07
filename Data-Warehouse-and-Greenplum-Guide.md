@@ -18,7 +18,7 @@ PostgresSQL is a very powerful SQL dialect, but you have to know a few things. I
 
 ### Analyze / Vacuuming
 
-When you make a table in PostgresSQL, in order to use it efficiently, you need to give the table statistics so it knows what's going on when it joins to another table. You may be joining or searching billions of rows, and you cannot expect that to run fast if the database is going on. To do this, we use vacuum and analyze. Say you make a table (don't worry about the distributed by clause, we'll get to that):
+When you make a table in PostgresSQL, in order to use it efficiently, you need to give the table statistics so it knows what's going on when it joins to another table. You may be joining or searching billions of rows. You cannot expect it to run fast if the database doesn't know what's going on. To do this, we use `vacuum` and `analyze`. Say you make a table (don't worry about the distributed by clause, we'll get to that):
 
 ``` sql
 create table dev.my_super_big_table as
