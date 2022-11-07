@@ -115,16 +115,81 @@ Stat programs are great for doing statistics, not processing giant amounts of da
 
 ### R
 
-The required packages for connecting to data_warehouse in R are RPostgres (for creating the connection) and DBI (for server functions), but an important consideration is password management. You should NEVER hard-code your password into any document, including code!
+This tutorial presupposes that you have an account set up with TACC and have access to the SPH servers (4, 5, and 6). This code MUST be run from an R session on one of the servers, or else connection will not succeed.
+
+The required packages for connecting to data_warehouse in R are RPostgres (for creating the connection) and DBI (for server communication functions), but an important consideration is password management. You should NEVER hard-code your password into any document, including code! Note that the code below uses pacman for easy package management.
 
 Here are two options for password management:
 
 USING RSTUDIOAPI (asks for password every time but requires no setup)
 
+To connect to TACC using a password prompt, repace your_username in the following code with your TACC username. When the code runs, a window will pop up asking for your TACC password.
+
 ```{r}
-#Note that the required packages are RPostgres and DBI
-#Keyring and rstudioapi are used for password management
-#You should NEVER hard-code a password into any document!
+
+#installing and loading required packages
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(RPostgres, DBI, rstudioapi)
+
+#creating the connection
+tac <- dbConnect(RPostgres::Postgres(),
+                 dbname = "uthealth",
+                 user = "your_username", #CHANGE THIS TO YOUR USERNAME
+                 password = rstudioapi::askForPassword("Password"),
+                 host = "greenplum01.corral.tacc.utexas.edu")
+				 
 ```
+
+USING KEYRING (saves password to OS)
+Keyring is a platform-independent package (works for R and Python, among others) that stores passwords to the operating system's credential store. More information can be found here [https://cran.r-project.org/web/packages/keyring/index.html]
+
+To use it, insert your TACC username and password (not UTH username/password) in the key_set_with_value function. This code only needs to be run ONCE per user per server (eg server 4, 5, or 6). After running, you can edit the username/password fields back to default or delete it from your code altogether.
+
+After you run the key_set_with_value function, the dbConnect function should run without any input necessary
+
+```{r}
+#installing and loading required packages
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(RPostgres, DBI, keyring)
+
+#save password with Keyring
+key_set_with_value(service = "Greenplum", 
+                   username = "your_username", #replace with your username
+                   password = "your_supersecure_password") #replace with your password
+
+
+#Connect to Greenplum
+tac <- dbConnect(RPostgres::Postgres(),
+                 dbname = "uthealth",
+                 user = "your_username",
+                 password = key_get("Greenplum", "your_username"),
+                 host = "greenplum01.corral.tacc.utexas.edu")
+
+```
+
+Useful DBI functions: (full documentation here [https://dbi.r-dbi.org/reference/])
+
+```{r}
+
+#dbGetQuery is preferred over dbSendQuery as it clears results after query executes
+dbGetQuery(tac, 'select * from dev.test_table;')
+
+#Use this for inserts, updates, etc. Returns number of rows affected
+dbExecute(tac, 'insert into dev.test_table ...;')
+
+#write a dataframe from R to a table
+dbWriteTable(tac, SQL("dev.test_table"), my_dateframe)
+#note that use of the SQL function allows writing a table to a specific schema
+#omitting it writes the table to to the default schema, which is gis
+
+#disconnect from server
+if (dbIsValid(tac)) {dbDisconnect(tac)}
+
+```
+
+Notes:
+The most frequent error encountered is primarily due to TACC autodisconnecting after a certain amount of inactivity. Just connect again.
+
+You CAN connect to TACC through odbc, although it is not recommended, as writing tables is extremely slow through an odbc connection.
 
 ### Python
