@@ -106,5 +106,16 @@ Stat programs are great for doing statistics, not processing giant amounts of da
 
 ### R
 
+The required packages for connecting to data_warehouse in R are RPostgres (for creating the connection) and DBI (for server functions), but an important consideration is password management. You should NEVER hard-code your password into any document, including code!
+
+Here are two options for password management:
+
+USING RSTUDIOAPI (asks for password every time but requires no setup)
+
+```{r}
+#Note that the required packages are RPostgres and DBI
+#Keyring and rstudioapi are used for password management
+#You should NEVER hard-code a password into any document!
+
 
 ### Python
