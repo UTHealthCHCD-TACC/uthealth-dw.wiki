@@ -117,11 +117,11 @@ Stat programs are great for doing statistics, not processing giant amounts of da
 
 These instructions presuppose that you have an account set up with TACC and have access to the SPH servers (4, 5, and 6). This code MUST be run from an R session on one of the servers, or else connection will not succeed.
 
-The required packages for connecting to data_warehouse in R are RPostgres (for creating the connection) and DBI (for server communication functions), but an important consideration is password management. You should NEVER hard-code your password into any document, including code! Note that the code below uses pacman for easy package management.
+The required packages for connecting to data_warehouse in R are [RPostgres](https://cran.r-project.org/web/packages/RPostgres/index.html) (for creating the connection) and [DBI](https://dbi.r-dbi.org/) (for server communication functions), but an important consideration is password management. You should NEVER hard-code your password into any document, including code! Note that the code below uses pacman for easy package management.
 
 Here are two options for password management:
 
-#### USING RSTUDIOAPI (asks for password every time but requires no setup)
+#### USING [RSTUDIOAPI](https://cran.rstudio.com/web/packages/rstudioapi/index.html) (asks for password every time but requires no setup)
 
 To connect to TACC using a password prompt, repace your_username in the following code with your TACC username. When the code runs, a window will pop up asking for your TACC password.
 
@@ -140,13 +140,13 @@ tac <- dbConnect(RPostgres::Postgres(),
 				 
 ```
 
-#### USING KEYRING (saves password to OS)
+#### USING [KEYRING](https://cran.r-project.org/web/packages/keyring/index.html) (saves password to OS)
 
-Keyring is a platform-independent package (works for R and Python, among others) that stores passwords to the operating system's credential store. More information can be found here [https://cran.r-project.org/web/packages/keyring/index.html]
+Keyring is a platform-independent package (works for R and Python, among others) that stores passwords to the operating system's credential store. More information can be found [here](https://cran.r-project.org/web/packages/keyring/index.html)
 
-To use it, insert your TACC username and password (not UTH username/password) in the key_set_with_value function. This code only needs to be run ONCE per user per server (eg server 4, 5, or 6). After running, you can edit the username/password fields back to default or delete it from your code altogether.
+To use it, insert your TACC username and password (not UTH username/password) in the key_set_with_value function. This code only needs to be run ONCE per user per server (i.e. server 4, 5, or 6). After running, you can edit the username/password fields back to default or delete it from your code altogether.
 
-After you run the key_set_with_value function, the dbConnect function should run without any input necessary
+After you run the key_set_with_value function, the dbConnect function should run without any input necessary.
 
 ```R
 #installing and loading required packages
