@@ -34,7 +34,7 @@ There are a lot of rows here! Before you start using the table, analyze the tabl
 analyze dev.my_super_big_table;
 ```
 
-This should run pretty fast. Now, the database knows who is where and can perform joins or any other operations faster. If you make updates to a table, such as (don't actually do this query!):
+This should run pretty fast. Now, the database knows who is where and can perform joins or any other operations faster. If you make updates to a table, such as (you don't actually have to do this query):
 
 ``` sql
 update dev.my_super_big_table
