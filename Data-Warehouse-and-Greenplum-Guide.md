@@ -14,7 +14,7 @@ CHCD uses a data warehousing tool at TACC called [Greenplum](https://greenplum.d
 * [Mode.com](https://mode.com/sql-tutorial/)
 * [UTHealth Free Linked In Learning Courses](https://med.uth.edu/blog/2020/03/24/uthealth-launches-linkedin-learning/)
 
-Reading tutorials doesn't do you a whole lot of good. Type stuff out. 
+_Just_ reading tutorials doesn't do you a whole lot of good. Type stuff out. 
 
 ### PostgresSQL Quirks
 
