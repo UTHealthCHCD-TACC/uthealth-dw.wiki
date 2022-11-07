@@ -123,7 +123,7 @@ Here are two options for password management:
 
 #### USING [RSTUDIOAPI](https://cran.rstudio.com/web/packages/rstudioapi/index.html) (asks for password every time but requires no setup)
 
-To connect to TACC using a password prompt, repace your_username in the following code with your TACC username. When the code runs, a window will pop up asking for your TACC password.
+To connect to TACC using a password prompt, repace `your_username` in the following code with your TACC username. When the code runs, a window will pop up asking for your TACC password.
 
 ```R
 
@@ -144,9 +144,9 @@ tac <- dbConnect(RPostgres::Postgres(),
 
 Keyring is a platform-independent package (works for R and Python, among others) that stores passwords to the operating system's credential store. More information can be found [here](https://cran.r-project.org/web/packages/keyring/index.html)
 
-To use it, insert your TACC username and password (not UTH username/password) in the key_set_with_value function. This code only needs to be run ONCE per user per server (i.e. server 4, 5, or 6). After running, you can edit the username/password fields back to default or delete it from your code altogether.
+To use it, insert your TACC username and password (not UTH username/password) in the `key_set_with_value()` function. This code only needs to be run ONCE per user per server (i.e. server 4, 5, or 6). After running, you can edit the username/password fields back to default or delete it from your code altogether.
 
-After you run the key_set_with_value function, the dbConnect function should run without any input necessary.
+After you run `key_set_with_value()`, `dbConnect()` should run without any input necessary.
 
 ```R
 #installing and loading required packages
@@ -191,6 +191,6 @@ if (dbIsValid(tac)) {dbDisconnect(tac)}
 #### Notes
 The most frequent error encountered is primarily due to TACC autodisconnecting after a certain amount of inactivity. Just connect again.
 
-You CAN connect to TACC through odbc, although it is not recommended, as writing tables is extremely slow through an odbc connection.
+You CAN connect to TACC through `odbc`, although it is not recommended, as writing tables is extremely slow through an `odbc` connection.
 
 ### Python
