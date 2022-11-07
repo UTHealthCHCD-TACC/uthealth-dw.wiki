@@ -115,7 +115,7 @@ Stat programs are great for doing statistics, not processing giant amounts of da
 
 ### R
 
-This tutorial presupposes that you have an account set up with TACC and have access to the SPH servers (4, 5, and 6). This code MUST be run from an R session on one of the servers, or else connection will not succeed.
+These instructions presuppose that you have an account set up with TACC and have access to the SPH servers (4, 5, and 6). This code MUST be run from an R session on one of the servers, or else connection will not succeed.
 
 The required packages for connecting to data_warehouse in R are RPostgres (for creating the connection) and DBI (for server communication functions), but an important consideration is password management. You should NEVER hard-code your password into any document, including code! Note that the code below uses pacman for easy package management.
 
@@ -125,7 +125,7 @@ USING RSTUDIOAPI (asks for password every time but requires no setup)
 
 To connect to TACC using a password prompt, repace your_username in the following code with your TACC username. When the code runs, a window will pop up asking for your TACC password.
 
-```{r}
+```R
 
 #installing and loading required packages
 if (!require("pacman")) install.packages("pacman")
@@ -147,7 +147,7 @@ To use it, insert your TACC username and password (not UTH username/password) in
 
 After you run the key_set_with_value function, the dbConnect function should run without any input necessary
 
-```{r}
+```R
 #installing and loading required packages
 if (!require("pacman")) install.packages("pacman")
 pacman::p_load(RPostgres, DBI, keyring)
@@ -169,7 +169,7 @@ tac <- dbConnect(RPostgres::Postgres(),
 
 Useful DBI functions: (full documentation here [https://dbi.r-dbi.org/reference/])
 
-```{r}
+```R
 
 #dbGetQuery is preferred over dbSendQuery as it clears results after query executes
 dbGetQuery(tac, 'select * from dev.test_table;')
