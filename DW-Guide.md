@@ -78,7 +78,8 @@ select *
   on a.uth_member_id = b.uth_member_id;
 ```
 The database will be much happier with this. In general, if you're finding yourself joining on keys with lots of functions such as :
-```
+``` sql
+select *
 from dev.blah_blah a
 join dev.blah_blah_blah b
   on (src_member_id || fst_dt::text) = (b.member_id_src::int || date::int)::text;
