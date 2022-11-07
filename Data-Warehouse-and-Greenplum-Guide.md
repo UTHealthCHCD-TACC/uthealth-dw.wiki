@@ -10,7 +10,7 @@ CHCD uses a data warehousing tool at TACC called [Greenplum](https://greenplum.d
 * [PgExercises](https://pgexercises.com/)
 * [PostgresSQL Tutorial Dot Com](https://www.postgresqltutorial.com/)
 * [This Youtube Course With Advanced Stuff and a Guy Who Loves Star Wars](https://www.youtube.com/playlist?list=PL1XF9qjV8kH12PTd1WfsKeUQU6e83ldfc)
-* [Coursera (free)](https://www.coursera.org/specializations/postgresql-for-everybody#courses_
+* [Coursera](https://www.coursera.org/specializations/postgresql-for-everybody#courses_
 * [UTHealth Free Linked In Learning Courses](https://med.uth.edu/blog/2020/03/24/uthealth-launches-linkedin-learning/)
 
 ### PostgresSQL Quirks
