@@ -277,7 +277,7 @@ pip install psycopg2
 
 Ideally, you should use ```conda``` to install any packages as it can better track the correct dependencies for packages installed using it. Also, we can search packages available through ```conda``` [here](https://anaconda.org/anaconda/repo) and for ```pip``` [here](https://pypi.org/project/pip-search/).
 
-### USING [PSYCOPG](https://www.psycopg.org/docs/)
+#### USING [PSYCOPG](https://www.psycopg.org/docs/)
 
 To connect to the database in TACC, we will use the ```psycopg2``` package as it is more straightforward to create a connection compared to ```pyodbc```. Just like with other database connection packages, we need to determine the host location, port, database, username, and password. Just like in R, we can use the ```keyring``` package to safely store our password and access when trying to connect to the database. The following example shows how to use ```psycopg2``` and ```keyring``` to connect to the database. You can also use [getpass](https://docs.python.org/3/library/getpass.html) to manually input the password securely.
 
