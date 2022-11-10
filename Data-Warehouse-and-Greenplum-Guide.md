@@ -18,7 +18,7 @@ _Just_ reading tutorials doesn't do you a whole lot of good. Type stuff out.
 
 ### PostgresSQL Quirks
 
-PostgresSQL is a very powerful SQL dialect, but you have to know a few things. If you write a query you might write elsewhere and it's going slow and you blame PostgresSQL, you are probably doing something wrong. And it's not your fault! Why is PostgresSQL good? You can read about that here.
+PostgresSQL is a very powerful SQL dialect, but you have to know a few things. If you write a query you might write elsewhere and it's going slow and you blame PostgresSQL, you are probably doing something wrong. And it's not your fault! 
 
 ### Analyze / Vacuuming
 
