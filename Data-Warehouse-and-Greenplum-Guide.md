@@ -86,7 +86,7 @@ The database will be much happier with this. In general, if you're finding yours
 select *
 from dev.blah_blah a
 join dev.blah_blah_blah b
-  on (src_member_id || fst_dt::text) = (b.member_id_src::int || date::int)::text;
+  on (src_member_id || fst_dt::text)::numeric = (b.member_id_src::text|| date::text)::numeric;
 ```
 something is wrong with your query, and you will sit there wondering why it doesn't work. Thinks about how to make your tables fast. You are querying BILLIONS of claims and Greenplum is a fast database, but you have to help it out!
 
