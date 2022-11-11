@@ -108,7 +108,7 @@ drop table if exists dev.my_working_temp2;
 If you put it in the script... we won't have to bother you about it later! Everyone is happy. 
 
 #### Granting Access for Shared Tables
-If you are making a table other people will need to access, you have to make sure grant them access. For example, if I'm making something that is a table commonly shared, I need to:
+If you are making a table other people will need to access, you need to grant them access. For example, if I'm making something that is a table commonly shared, I need to:
 ```sql 
 grant select
 ON dev.table_i_want_to_share
