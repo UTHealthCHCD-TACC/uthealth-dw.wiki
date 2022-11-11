@@ -16,6 +16,13 @@ CHCD uses a data warehousing tool at TACC called [Greenplum](https://greenplum.d
 
 _Just_ reading tutorials doesn't do you a whole lot of good. Type stuff out. 
 
+## Data Sources
+
+Greenplum encompasses two main components:
+
+* Data Warehouse: this is a normalized database of optum, truven, medicare, and medicaid data. All data has been transformed into one table structure
+* Schemas for individual data sources: these are schemas with all years appended for optum, truven, medicare_texas, medicare_national, and medicaid. 
+
 ### PostgresSQL Quirks
 
 PostgresSQL is a very powerful SQL dialect, but you have to know a few things. If you write a query you might write elsewhere and it's going slow and you blame PostgresSQL, you are probably doing something wrong. And it's not your fault! 
