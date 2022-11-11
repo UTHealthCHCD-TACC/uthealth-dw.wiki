@@ -342,14 +342,20 @@ result_df = pd.read_sql(query, con=connection)
 ## Why is my query slow?
 There is a lot of data in tables on uthealth, and not all queries should be expected to run quickly. But for an average analytic query on uthealth, you should not be waiting for an hour. Before you complain about how PostgresSQL sucks and you miss your other database, look at your query. How many tables are you trying to join? How many subqueries are you joining together? Are you casting variables to join that have billions of rows? If you really want to understand what the database is doing, you will want to use `explain`. This will tell you what the database wants to do. 
 
-``` sql 
-explain select * 
-   from dev.table1 a 
-   join dev.table2 b 
-   on a. = b... 
-```
-Then you will get a query execution plan:
+### Is your query actually still running?
 
-If it looks crazy, there's probably a reason. Let's make a table .... 
+Somtimes DBeaver thinks a query is still running because it has timed out on the client side. To view which queries are actually running on Greenplum, run this query:
+
+```sql
+select usename, pid, state, waiting, query_start , query, *
+from pg_catalog.pg_stat_activity 
+where 
+state = 'active'
+order by state, usename;
+```
+If your query is not there, it is not actually running. If it is running, but you want to cancel it, paste in the pid of the query from the above results and run:
+```sql
+select  pg_terminate_backend([paste the pid here]);
+```
 
 
