@@ -110,11 +110,17 @@ If you put it in the script... we won't have to bother you about it later! Every
 #### Granting Access for Shared Tables
 If you are making a table other people will need to access, you have to make sure grant them access. For example, if I'm making something that is a table commonly shared, I need to:
 ```sql 
-grant all
+grant select
 ON dev.table_i_want_to_share
 TO uth_analyst;
 ```
-There are lots of things you can grant, and if you want to grant specific privileges, read about that [https://www.postgresqltutorial.com/postgresql-administration/postgresql-grant/](here).
+You may want someone to have more rights to a table than `select`, in that case:
+``` sql
+GRANT INSERT, UPDATE, DELETE
+ON dev.table_i_want_to_share
+TO uth_analyst;
+```
+There are all sorts of things to grant. Read about that [https://www.postgresqltutorial.com/postgresql-administration/postgresql-grant/](here).
 
 
 
