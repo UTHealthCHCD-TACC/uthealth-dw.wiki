@@ -124,24 +124,6 @@ There are all sorts of things to grant. Read about that [https://www.postgresqlt
 
 
 
-### Syntactic Sugar
-
-One of the best things about PostgresSQL is the little functions that make code a LOT easier to run. Such as casting variables. Instead of CAST(var as int), you can do var::int or var::text.
-
-If you read the documentation, you would learn these things. Also great are the date functions. Read more 
-
-### psql
-
-`psql` is a command line interface to PostgresSQL. You can read more about it here. If you aren't comfortable with the command line, spend some time getting familiar with it. Importing a .csv in DBeaver can take hours and make it so you can't do anything in the program while it sits there. You can use `psql` to import .csv or other text files a LOT LOT LOT faster.
-
-JOE NEED TO FINISH:
-``` sql
-psql -h greenplum01.corral.tacc.uth.edu -d uthealth -U [username] -W
-\copy .....
-```
-
-11 million rows in 10 minutes is a lot better than 45 minutes for 80,000 rows in DBeaver.
-
 ## Connecting from other programs
 
 Stat programs are great for doing statistics, not processing giant amounts of data. But, the benefit of connecting to the database from a Stats program is that you can use the connection to run data intensive operations IN THE DATABASE, and store your smaller query results in an object in the stats program. For example, instead of running a query in DBeaver, waiting for it to export to CSV, and then importing your .csv to R every time you want to re-run your analysis, and then doing that again if the query changes, you can just run the SQL file or command from a stats program and pull the results right into your data frame or whatever it is you are using. Make your life easier! 
