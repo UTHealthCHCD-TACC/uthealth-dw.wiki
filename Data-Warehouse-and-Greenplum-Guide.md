@@ -4,6 +4,16 @@
 
 CHCD uses a data warehousing tool at TACC called [Greenplum](https://greenplum.docs.pivotal.io/6-20/main/index.html) which uses PostgresSQL. You can read about it here. Greenplum has some quicks that other databases do not. It uses PostgresSQL version 9.4. I STRONGLY suggest you read the [documentation](https://www.postgresql.org/docs/9.4/)! Yet again, please read the documentation. If you haven't read the documentation, please go read it. If you don't think you need to read documentation or read tutorials, perhaps rethink that position. If you read manuals and documentation and read tutorials, people will think you're smart. Using the data_warehouse / the rest of Greenplum can be very powerful, but you need to know the quirks, otherwise you will sit there wondering why this isn't as fast as that other database you used.
 
+
+## Data Sources
+
+Greenplum encompasses two main components:
+
+* Data Warehouse: this is a normalized database of optum, truven, medicare, and medicaid data. All data has been transformed into one table structure
+* Schemas for individual data sources: these are schemas with all years appended for optum, truven, medicare_texas, medicare_national, and medicaid. 
+
+## PostgesSQL
+
 ### Learn more about PostgresSQL (free resources)
 
 * [Offical documentation](https://www.postgresql.org/docs/9.4/index.html)
@@ -15,13 +25,6 @@ CHCD uses a data warehousing tool at TACC called [Greenplum](https://greenplum.d
 * [UTHealth Free Linked In Learning Courses](https://med.uth.edu/blog/2020/03/24/uthealth-launches-linkedin-learning/)
 
 _Just_ reading tutorials doesn't do you a whole lot of good. Type stuff out. 
-
-## Data Sources
-
-Greenplum encompasses two main components:
-
-* Data Warehouse: this is a normalized database of optum, truven, medicare, and medicaid data. All data has been transformed into one table structure
-* Schemas for individual data sources: these are schemas with all years appended for optum, truven, medicare_texas, medicare_national, and medicaid. 
 
 ### PostgresSQL Quirks
 
