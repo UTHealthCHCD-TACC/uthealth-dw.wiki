@@ -120,14 +120,11 @@ One of the best things about PostgresSQL is the little functions that make code 
 
 If you read the documentation, you would learn these things. Also great are the date functions. Read more 
 
-### Viewing Activity
-
-You can run
-
 ### psql
 
 `psql` is a command line interface to PostgresSQL. You can read more about it here. If you aren't comfortable with the command line, spend some time getting familiar with it. Importing a .csv in DBeaver can take hours and make it so you can't do anything in the program while it sits there. You can use `psql` to import .csv or other text files a LOT LOT LOT faster.
 
+JOE NEED TO FINISH:
 ``` sql
 psql -h greenplum01.corral.tacc.uth.edu -d uthealth -U [username] -W
 \copy .....
