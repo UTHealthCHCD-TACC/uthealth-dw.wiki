@@ -107,10 +107,14 @@ drop table if exists dev.my_working_temp2;
 ```
 If you put it in the script... we won't have to bother you about it later! Everyone is happy. 
 
-If you are making a table other people will need to access, you have to make sure grant them access. For example, if I'm making something in the tableau schema, I need to:
+#### Granting Access for Shared Tables
+If you are making a table other people will need to access, you have to make sure grant them access. For example, if I'm making something that is a table commonly shared, I need to:
 ```sql 
-grant permissions ..... on .... to uth_analyst;
+grant all
+ON dev.table_i_want_to_share
+TO uth_analyst;
 ```
+There are lots of things you can grant, and if you want to grant specific privileges, read about that [https://www.postgresqltutorial.com/postgresql-administration/postgresql-grant/](here).
 
 
 
