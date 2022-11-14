@@ -152,7 +152,7 @@ This is the basic usage for a csv file.
 #### Importing 
 Note that a table has to exist before you can import. 
 ``` sql
-\copy  dev.table from \copy  dev.table to 'A:\folder\folder\folder\table.csv' delimiter ',' csv header; 
+\copy  dev.table from 'A:\folder\folder\folder\table.csv' delimiter ',' csv header; 
 ```
 
 
