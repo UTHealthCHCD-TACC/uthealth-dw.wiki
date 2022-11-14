@@ -132,6 +132,28 @@ TO uth_analyst;
 ```
 There are all sorts of things to grant. Read about that [https://www.postgresqltutorial.com/postgresql-administration/postgresql-grant/](here).
 
+### psql
+
+`psql` is a command line interface to PostgresSQL. You can read more about it here. Importing a .csv in DBeaver can take hours and make it so you can't do anything in the program while it sits there. You can use `psql` to import .csv or other text files a LOT faster. 11 million rows in 10 minutes is a lot better than 45 minutes for 100,000 rows in DBeaver. 
+
+#### Connecting 
+In Windows, open up command prompt and type:
+``` sql
+psql -h greenplum01.corral.tacc.uth.edu -d uthealth -U [username] -W
+```
+It will prompt you for a password. If `psql` is not in your $PATH, you will get an error and ask Adriana to add it to your path. If successful you will get a message letting you know. 
+
+#### Exporting 
+
+``` sql
+\copy  dev.table to 'A:\folder\folder\folder\table.csv' delimiter ',' csv header; 
+```
+
+#### Importing 
+Note that a table has to exist before you can import. 
+``` sql
+\copy  dev.table from \copy  dev.table to 'A:\folder\folder\folder\table.csv' delimiter ',' csv header; 
+```
 
 
 ## Connecting from other programs
