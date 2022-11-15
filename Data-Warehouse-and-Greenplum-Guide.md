@@ -135,7 +135,7 @@ with (
 ```
 	 
 
-#### Granting Access for Shared Tables
+### Granting Access for Shared Tables
 If you are making a table other people will need to access, you need to grant them access. For example, if I'm making something that is a table commonly shared, I need to:
 ```sql 
 grant select
