@@ -14,7 +14,7 @@ Github != Git, but using Github Desktop is our current practice. [Download it he
 
 ### Pull requests
 
-# Using DBeaver
+# Setting up the databases
 
 To interact with the databases 
 
@@ -22,6 +22,6 @@ To interact with the databases
 
 ## DBeaver Settings
 
-## Problems
+### Problems
 
 DBeaver 
