@@ -114,7 +114,16 @@ after you make your final table, remember to
 drop table if exists dev.my_working_temp1;
 drop table if exists dev.my_working_temp2;
 drop table if exists dev.my_working_temp2;
+
+If you know that you will not need the table outside of your current session, you can `create temporary table` and Greenplum will drop your table outside of your current session. So, if you have lots of working tables that you run together in one script to make one final table in the end, you may be better off using temp tables.
+
+``` sql
+create temporary table dev.mytemptable  
+	 select uth_member_id, data_source, race
+	   from dev.table 
+	distributed by (uth_member_id);
 ```
+
 If you put it in the script... we won't have to bother you about it later! Everyone is happy. 
 
 ### Compression
