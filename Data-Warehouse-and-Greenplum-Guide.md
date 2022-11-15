@@ -117,6 +117,24 @@ drop table if exists dev.my_working_temp2;
 ```
 If you put it in the script... we won't have to bother you about it later! Everyone is happy. 
 
+### Compression
+If you are making a large table, you may need to add compression so as to not take up too much space on the server. Read more about compression [here](https://gpdb.docs.pivotal.io/6-6/admin_guide/ddl/ddl-storage.html). If you are doing analytic type queries, use `orientation=column`. If you are going to be making a lot of updates to the table use `orientation=row`. Basically, if you are going to be make a table more than 5-10GB, please compress it. A compressed table with `compresslevel=5` can be 10x smaller than the uncompressed table.  
+
+
+``` sql
+create table dev.thisisabigtable  
+with (
+		appendonly=true, 
+		orientation=row, 
+		compresstype=zlib, 
+		compresslevel=5 
+	 ) as
+	 select uth_member_id, data_source, race
+	   from dev.table 
+	distributed by (uth_member_id);
+	 ```
+	 
+
 #### Granting Access for Shared Tables
 If you are making a table other people will need to access, you need to grant them access. For example, if I'm making something that is a table commonly shared, I need to:
 ```sql 
