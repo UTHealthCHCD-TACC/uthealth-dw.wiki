@@ -132,7 +132,7 @@ with (
 	 select uth_member_id, data_source, race
 	   from dev.table 
 	distributed by (uth_member_id);
-	 ```
+```
 	 
 
 #### Granting Access for Shared Tables
