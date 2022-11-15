@@ -160,6 +160,8 @@ Note that a table has to exist before you can import.
 
 Stat programs are great for doing statistics, not processing giant amounts of data. But, the benefit of connecting to the database from a Stats program is that you can use the connection to run data intensive operations IN THE DATABASE, and store your smaller query results in an object in the stats program. For example, instead of running a query in DBeaver, waiting for it to export to CSV, and then importing your .csv to R every time you want to re-run your analysis, and then doing that again if the query changes, you can just run the SQL file or command from a stats program and pull the results right into your data frame or whatever it is you are using. Make your life easier! 
 
+### ODBC Connections
+
 ### SAS
 
 With SAS, you will need to manually enter your password (need to confirm this) to connect to the database. This assumes you have ODBC connections set up, which is covered (need link here)
