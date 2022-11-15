@@ -8,6 +8,8 @@ Github != Git, but using Github Desktop is our current practice. [Download it he
 
 ### Branches 
 
+**You do not want to make edits while using the Master branch. Always make sure you've switched to another branch before making changes.**
+
 ### Commits 
 
 ### Pull requests
