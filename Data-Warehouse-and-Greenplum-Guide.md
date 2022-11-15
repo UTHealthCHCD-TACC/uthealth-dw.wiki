@@ -162,10 +162,10 @@ Stat programs are great for doing statistics, not processing giant amounts of da
 
 ### SAS
 
-With SAS, you will need to manually enter your password (need to confirm this) to connect to the database. 
-`
+With SAS, you will need to manually enter your password (need to confirm this) to connect to the database. This assumes you have ODBC connections set up, which is covered (need link here)
+```
 libname src greenplm dsn=GreenplumSAS user=tacc_username password=tacc_password schema=table_name; 
-`
+```
 
 
 ### R
