@@ -162,6 +162,12 @@ Stat programs are great for doing statistics, not processing giant amounts of da
 
 ### SAS
 
+With SAS, you will need to manually enter your password (need to confirm this) to connect to the database. 
+`
+libname src greenplm dsn=GreenplumSAS user=tacc_username password=tacc_password schema=table_name; 
+`
+
+
 ### R
 
 These instructions presuppose that you have an account set up with [TACC](https://portal.tacc.utexas.edu/) and have access to the SPH servers (4, 5, and 6). This code MUST be run from an R session on one of the servers, or else connection will not succeed.
