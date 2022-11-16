@@ -24,4 +24,4 @@ To interact with the databases
 
 ### Problems
 
-DBeaver 
+DBeaver (or a Windows firewall, we still need to figure out which) may believe a connection to be idle and reconnect to the database automatically. In this case, if you had a long running query, it may try to start the query again. If you get a connection lost message and you see a query still running, double check the activity log see if they are running. Refer to the part of the wiki on checking if a [process is running](https://github.com/UTHealthCHCD-TACC/uthealth-dw/wiki/Data-Warehouse-and-Greenplum-Guide#is-your-query-actually-still-running). Kill your process according to the steps described in that part of the documentation. If your long running query is still running and you see the same query there that started more recently, kill the one that started more recently, and your original query will keep running. 
