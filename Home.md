@@ -20,7 +20,12 @@ To interact with the databases
 
 ## Installing Drivers
 
-## DBeaver Settings
+## DBeaver 
+
+### Basic Use 
+#### Executing Queries
+
+You do not need to highlight your query and click on the arrow on the left bar. Your life will be made much easier if you use a few basic shortcuts. Use `ctrl+enter` to execute the query your current cursor is at. Use `alt+x` to execute the whole query. If you hover over any button, it will show you the shortcut. If you will be programming and writing scripts, you really need to learn to use shortcuts. In general, learning to jump through text without using your mouse can be very helpful. Try to do it for a week and you'll be surprised how much easier your life becomes. Read more about DBeaver shortcuts [here](https://dbeaver.com/docs/wiki/Shortcuts/). Many different programs will have different shortcuts, such as VSCode, but learn them. Please do learn them. 
 
 ### Problems
 
