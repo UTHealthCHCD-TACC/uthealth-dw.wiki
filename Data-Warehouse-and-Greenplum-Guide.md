@@ -398,8 +398,21 @@ result_df = pd.read_sql(query, con=connection)
 
 
 
-## Why is my query slow?
-There is a lot of data in tables on uthealth, and not all queries should be expected to run quickly. But for an average analytic query on uthealth, you should not be waiting for an hour. Before you complain about how PostgresSQL sucks and you miss your other database, look at your query. How many tables are you trying to join? How many subqueries are you joining together? Are you casting variables to join that have billions of rows? If you really want to understand what the database is doing, you will want to use `explain`. This will tell you what the database wants to do. 
+## Large Queries / Why is my query slow?
+There is a lot of data in tables on uthealth, and not all queries should be expected to run quickly. But for an average analytic query on uthealth, you should not be waiting for an hour. Before you complain about how PostgresSQL sucks and you miss your other database, look at your query. How many tables are you trying to join? How many subqueries are you joining together? Are you casting variables to join that have billions of rows? 
+
+### Test Queries with Smaller Tables Using Limit
+
+If you are running a large query on two large tables, and you want to make sure the results are what you think they will be, try creating a smaller version of the table with `limit`. If I'm loading all of `truven.ccaeo` into another table joined with all of `truven.ccaet`, if I am missing a clause, for example the matching of years, I could end up with 10x as many rows as I wanted. When working in the billions, that could mean eating up all the space on the server and sitting there wondering why my query didn't work. To make this easier, consider creating a test table with less rows. 
+
+``` sql
+create table dev.my_smaller_test_table as 
+	select * from 
+	truven.ccaeo 
+	limit 10000;
+```
+
+With only 10,000 rows, the query will run faster and I won't need to wait 30 minutes to find out I made a mistake and need to modify my query. 
 
 ### Is your query actually still running?
 
