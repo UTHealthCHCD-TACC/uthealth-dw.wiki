@@ -73,7 +73,9 @@ you may need to vacuum it.
 
 ### Distribution Keys
 
-Greenplum is weird. It's open source, and there's not a whole lot of documentation on it. Whereas other SQL Dialects use indexes (which PostgresSQL does too), Greenplum is a distributed system that makes queries faster by deciding where to store data physically. When you give it a distribution key, you're telling it to store something in a certain way on one of many databases working in parallel. Typically whatever your join key is, is what you want to distribute on. By default, the tables in the data_warehouse schema are distributed by uth_member_id, but if you are making lots of temporary tables, as you may need to with this much data, you'll want to distribute your temporary tables if they have a lot of data. If you do not specify a distribution key, Greenplum will "randomly" distribute it, which will make your query slower (depending on the size of the table). This is not so much as issue with small tables, but it's good to get in the habit!
+Greenplum is weird. It's open source, and there's not a whole lot of documentation on it. Whereas other SQL Dialects use indexes (which PostgresSQL does too), Greenplum is a distributed system that makes queries faster by deciding where to store data physically. When you give it a distribution key, you're telling it to store something in a certain way on one of many databases working in parallel. 
+
+Typically whatever your join key is, which is usually a member id or claim id, is what you want to distribute on. By default, the tables in the data_warehouse schema are distributed by uth_member_id, but if you are making lots of temporary tables, as you may need to with this much data, you'll want to distribute your temporary tables if they have a lot of data. If you do not specify a distribution key, Greenplum will "randomly" distribute it, which will make your query slower (depending on the size of the table). This is not so much as issue with small tables, but it's good to get in the habit!
 
 ``` sql
   create table dev.my_fake_enrollment_table as
