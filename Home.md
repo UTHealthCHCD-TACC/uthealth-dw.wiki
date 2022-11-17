@@ -38,7 +38,7 @@ You can set up project folders with connections and links to your folders so tha
 ![image](https://user-images.githubusercontent.com/64114008/202489775-ea7bec5b-8720-4650-b172-3cac8dbd2b94.png)
 
 
-**Right click on script, go Create -> Link Folder **
+**Right click on script, go Create -> Link Folder**
 
 
 
