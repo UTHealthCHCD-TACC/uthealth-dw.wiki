@@ -31,8 +31,11 @@ You do not need to highlight your query and click on the arrow on the left bar. 
 
 You can set up project folders with connections and links to your folders so that when you return to DBeaver, you don't have to navigate to each folder from explorer each time you want to use them. DBeaver will start with a "General" project, but you can create a new one if you like:
 ![image](https://user-images.githubusercontent.com/64114008/202489775-ea7bec5b-8720-4650-b172-3cac8dbd2b94.png)
+
 Right click on script, go Create -> Link Folder 
+
 ![image](https://user-images.githubusercontent.com/64114008/202490139-e77a3da9-aaaa-44f9-932c-f22f9b9c92f7.png)
+
 And you can select the folder you want to be kept in your scripts folder every time you open DBeaver. Less clicking around is better!
 
 
