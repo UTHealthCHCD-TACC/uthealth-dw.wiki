@@ -27,6 +27,15 @@ To interact with the databases
 
 You do not need to highlight your query and click on the arrow on the left bar. Your life will be made much easier if you use a few basic shortcuts. Use (in Windows) `ctrl+enter` to execute the query your current cursor is at. Use `alt+x` to execute the script in the editor window. If you hover over any button, it will show you the shortcut. If you will be programming and writing scripts, you really need to learn to use shortcuts. In general, learning to jump through text without using your mouse can be very helpful. Try to do it for a week and you'll be surprised how much easier your life becomes. Read more about DBeaver shortcuts [here](https://dbeaver.com/docs/wiki/Shortcuts/). Many different programs will have different shortcuts, such as VSCode, but learn them. Please do learn them. 
 
+#### Set up Project Folders
+
+You can set up project folders with connections and links to your folders so that when you return to DBeaver, you don't have to navigate to each folder from explorer each time you want to use them. DBeaver will start with a "General" project, but you can create a new one if you like:
+![image](https://user-images.githubusercontent.com/64114008/202489775-ea7bec5b-8720-4650-b172-3cac8dbd2b94.png)
+Right click on script, go Create -> Link Folder 
+![image](https://user-images.githubusercontent.com/64114008/202490139-e77a3da9-aaaa-44f9-932c-f22f9b9c92f7.png)
+And you can select the folder you want to be kept in your scripts folder every time you open DBeaver. Less clicking around is better!
+
+
 ### Problems
 
 DBeaver (or a Windows firewall, we still need to figure out which) may believe a connection to be idle and reconnect to the database automatically. In this case, if you had a long running query that DBeaver is running, it may try to start the query again. If you get a connection lost message and you see a query still running, double check the activity log see if they are running. Refer to the part of the wiki on checking if a [process is running](https://github.com/UTHealthCHCD-TACC/uthealth-dw/wiki/Data-Warehouse-and-Greenplum-Guide#is-your-query-actually-still-running). Kill your process according to the steps described in that part of the documentation. If your long running query is still running and you see the same query there that started more recently, kill the one that started more recently, and your original query will keep running. 
