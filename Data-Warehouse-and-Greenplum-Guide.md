@@ -403,16 +403,17 @@ There is a lot of data in tables on uthealth, and not all queries should be expe
 
 ### Test Queries with Smaller Tables Using Limit
 
-If you are running a large query on two large tables, and you want to make sure the results are what you think they will be, try creating a smaller version of the table with `limit`. If I'm loading all of `truven.ccaeo` into another table joined with all of `truven.ccaet`, if I am missing a clause, for example the matching of years, I could end up with 10x as many rows as I wanted. When working in the billions, that could mean eating up all the space on the server and sitting there wondering why my query didn't work. To make this easier, consider creating a test table with less rows. 
+If you are running a large query on two large tables, and you want to make sure the results are what you think they will be, try creating a smaller version of the table with `limit`. If I'm loading all of `truven.ccaeo` into another table joined with all of `truven.ccaet`, if I am missing a clause, for example the matching of years, I could end up with 10x as many rows as I wanted. When working in the billions, that could mean eating up all the space on the server and sitting there wondering why my query is taking so long. To make this easier, consider creating a test table with less rows. 
 
 ``` sql
 create table dev.my_smaller_test_table as 
 	select * from 
 	truven.ccaeo 
-	limit 10000;
+	limit 10000
+distributed by(enrolid);
 ```
 
-With only 10,000 rows, the query will run faster and I won't need to wait 30 minutes to find out I made a mistake and need to modify my query. 
+With only 10,000 rows, the query will run faster and I won't need to wait 30 minutes to find out I made a mistake and need to modify my query and only to wait another 30 minutes and modify it.
 
 ### Is your query actually still running?
 
