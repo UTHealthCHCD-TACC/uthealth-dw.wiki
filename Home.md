@@ -22,6 +22,8 @@ To interact with the databases
 
 ## DBeaver 
 
+[Download the drivers folder](https://github.com/UTHealthCHCD-TACC/uthealth-dw/tree/master/greenplum)/drivers/)
+
 ### Basic Use 
 #### Executing Queries
 
