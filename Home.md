@@ -36,15 +36,15 @@ You can set up project folders with connections and links to your folders so tha
 
 
 
-
+<img src="https://user-images.githubusercontent.com/64114008/202489775-ea7bec5b-8720-4650-b172-3cac8dbd2b94.png" width="300">
 ![image](https://user-images.githubusercontent.com/64114008/202489775-ea7bec5b-8720-4650-b172-3cac8dbd2b94.png)
 
 
 **Right click on script, go Create -> Link Folder**
 
 
-
-![image](https://user-images.githubusercontent.com/64114008/202490139-e77a3da9-aaaa-44f9-932c-f22f9b9c92f7.png)
+<img src="https://user-images.githubusercontent.com/64114008/202490139-e77a3da9-aaaa-44f9-932c-f22f9b9c92f7.png" width="300">
+`<img src="https://user-images.githubusercontent.com/64114008/202490139-e77a3da9-aaaa-44f9-932c-f22f9b9c92f7.png" width="300">`
 
 
 
