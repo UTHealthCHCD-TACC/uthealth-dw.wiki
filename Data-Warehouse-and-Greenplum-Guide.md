@@ -186,7 +186,28 @@ Note that a table has to exist before you can import.
 ``` sql
 \copy  dev.table from 'A:\folder\folder\folder\table.csv' delimiter ',' csv header; 
 ```
+#### Bulk CSV Uploads 
 
+If I have multiple files I would like to upload, I can store multiple `\copy` commands in a `.psql` file and call that command from the command prompt. That way I don't need to call `\copy` repeatedly. Let's assume I have made this table in the database:
+
+``` sql 
+create table dev.psql_csv_test (
+id_test text null,
+amt int null
+);
+```
+
+Inside notepad, I can write (with whatever your actual file directories are, of course):
+```
+\copy  dev.psql_csv_test from 'O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-test-1.csv' delimiter ',' csv header;
+\copy  dev.psql_csv_test from 'O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-test-2.csv' delimiter ',' csv header;
+\copy  dev.psql_csv_test from 'O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-test-3.csv' delimiter ',' csv header;
+```
+and save that as `psql-csv-test.psql`. I can them open the command prompt and run: 
+```
+psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W -f 'O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-csv-test.psql'
+```
+and it will execute all 3 copy commands. It will prompt you for your password, so that's normal. If you wanted to bulk export, you would just use `to` instead of `from` inside your psql commands inside the `.psql` file. 
 
 ## Connecting from other programs
 
