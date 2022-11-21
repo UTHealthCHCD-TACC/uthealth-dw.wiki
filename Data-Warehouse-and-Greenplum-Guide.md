@@ -221,7 +221,7 @@ Every `\i` and then file is a file that will be executed.
 \i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/03-test-psql.sql
 ```
 I would save that in and then at the command prompt, run:
-`psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U jwozny -W -f "\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-run-scripts-test.psql"`, be prompted for my password. You may get some warnings, but you can mostly ignore those, depending on what they are. 
+`psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username]-W -f "\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-run-scripts-test.psql"`, be prompted for my password. You may get some warnings, but you can mostly ignore those, depending on what they are. 
 
 ```
 psql:/github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/01-test-psql.sql:1: NOTICE:  table "testing_psql_file1" does not exist, skipping
