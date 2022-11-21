@@ -241,7 +241,13 @@ INSERT 0 200
 ANALYZE
 ```
 Notice, this will commit every script. If you want to make custom transaction blocks, you can use `BEGIN;` and `COMMIT;` before and after desired files.
-
+```
+BEGIN;
+\i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/01-test-psql.sql
+\i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/02-test-psql.sql
+\i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/03-test-psql.sql
+COMMIT;
+```
 You can also run multiple scripts by specifying `-f` each time and the file at the command prompt. 
 ```
 psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\01-test-psql.sql" -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\02-test-psql.sql" -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\03-test-psql.sql"
