@@ -205,7 +205,7 @@ Inside notepad, I can write (with whatever your actual file directories are, of 
 ```
 and save that as `psql-csv-test.psql`. I can them open the command prompt and run: 
 ```
-psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W -f 'O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-csv-test.psql'
+psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-csv-test.psql"
 ```
 and it will execute all 3 copy commands. It will prompt you for your password, so that's normal. If you wanted to bulk export, you would just use `to` instead of `from` inside your psql commands inside the `.psql` file. 
 
