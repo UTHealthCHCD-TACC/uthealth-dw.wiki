@@ -209,6 +209,46 @@ psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W -f "O:\g
 ```
 and it will execute all 3 copy commands. It will prompt you for your password, so that's normal. If you wanted to bulk export, you would just use `to` instead of `from` inside your psql commands inside the `.psql` file. 
 
+
+#### Batch File Running 
+
+Getting files to work on Windows is kind of quirky, so you may need to mess with your paths depending on where your files are. For example, putting the `.csv` files in single qoutes works in the previous section, while to get bulk files running, there needs to be forward slashes. Please note, if you have spaces in your folder structure, the below will not work and you may need to mess with the qoutes. Better yet, do not use spaces in your folder paths. 
+
+Every `\i` and then file is a file that will be executed. 
+```
+\i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/01-test-psql.sql
+\i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/02-test-psql.sql
+\i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/03-test-psql.sql
+```
+I would save that in and then at the command prompt, run:
+`psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U jwozny -W -f "\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\psql-run-scripts-test.psql"`, be prompted for my password. You may get some warnings, but you can mostly ignore those, depending on what they are. 
+
+```
+psql:/github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/01-test-psql.sql:1: NOTICE:  table "testing_psql_file1" does not exist, skipping
+DROP TABLE
+psql:/github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/01-test-psql.sql:5: NOTICE:  Table doesn't have 'DISTRIBUTED BY' clause. Creating a NULL policy entry.
+psql:/github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/01-test-psql.sql:5: NOTICE:  One or more columns in the following table(s) do not have statistics: reference_tables.ref_cms_icd_cm_codes
+HINT:  For non-partitioned tables, run analyze <table_name>(<column_list>). For partitioned tables, run analyze rootpartition <table_name>(<column_list>). See log for columns missing statistics.
+SELECT 10
+ANALYZE
+psql:/github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/02-test-psql.sql:3: NOTICE:  One or more columns in the following table(s) do not have statistics: reference_tables.ref_cms_icd_cm_codes
+HINT:  For non-partitioned tables, run analyze <table_name>(<column_list>). For partitioned tables, run analyze rootpartition <table_name>(<column_list>). See log for columns missing statistics.
+INSERT 0 100
+ANALYZE
+psql:/github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/03-test-psql.sql:3: NOTICE:  One or more columns in the following table(s) do not have statistics: reference_tables.ref_cms_icd_cm_codes
+HINT:  For non-partitioned tables, run analyze <table_name>(<column_list>). For partitioned tables, run analyze rootpartition <table_name>(<column_list>). See log for columns missing statistics.
+INSERT 0 200
+ANALYZE
+```
+Notice, this will commit every script. If you want to make custom transaction blocks, you can use `BEGIN;` and `COMMIT;` before and after desired files.
+
+You can also run multiple scripts by specifying `-f` each time and the file at the command prompt. 
+```
+psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\01-test-psql.sql" -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\02-test-psql.sql" -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\03-test-psql.sql"
+```
+
+
+
 ## Connecting from other programs
 
 Stat programs are great for doing statistics, not processing giant amounts of data. But, the benefit of connecting to the database from a Stats program is that you can use the connection to run data intensive operations IN THE DATABASE, and store your smaller query results in an object in the stats program. For example, instead of running a query in DBeaver, waiting for it to export to CSV, and then importing your .csv to R every time you want to re-run your analysis, and then doing that again if the query changes, you can just run the SQL file or command from a stats program and pull the results right into your data frame or whatever it is you are using. Make your life easier! 
