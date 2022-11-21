@@ -212,9 +212,9 @@ and it will execute all 3 copy commands. It will prompt you for your password, s
 
 #### Batch File Running 
 
-Getting files to work on Windows is kind of quirky, so you may need to mess with your paths depending on where your files are. For example, putting the `.csv` files in single qoutes works in the previous section, while to get bulk files running, there needs to be forward slashes. Please note, if you have spaces in your folder structure, the below will not work and you may need to mess with the qoutes. Better yet, do not use spaces in your folder paths. 
+Getting files to work on Windows is kind of quirky, so you may need to mess with your paths depending on where your files are. For example, putting the `.csv` files in single qoutes works in the previous section, while to get bulk files running, there needs to be forward slashes. Please note, if you have spaces in your folder structure, the below will not work and you may need to mess with the qoutes. Better yet, do not use spaces in your folder paths (ever!). 
 
-Every `\i` and then file is a file that will be executed. 
+Every `\i` and then file is a file that will be executed. In a text editor, write:
 ```
 \i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/01-test-psql.sql
 \i /github/uthealth-dw/greenplum/datawarehouse/scratch/psqltest/02-test-psql.sql
