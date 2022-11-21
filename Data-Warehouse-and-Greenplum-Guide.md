@@ -500,4 +500,5 @@ If your query is not there, it is not actually running. If it is running, but yo
 select  pg_terminate_backend([paste the pid here]);
 ```
 
+This is also useful because your query may be running slow because someone else has a large query running. So, if things seem extra slow, you can see the other queries running, which may at least give you peace of mind. 
 
