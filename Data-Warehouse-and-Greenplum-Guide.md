@@ -166,7 +166,7 @@ There are all sorts of things to grant. Read about that [https://www.postgresqlt
 
 ## psql
 
-`psql` is a command line interface to PostgresSQL. You can use it run multiple files in a sequence or do bulk export/import of .csv's. You can read more about it [here](https://dataschool.com/learn-sql/export-to-csv-from-psql/). Importing a .csv in DBeaver can take hours and make it so you can't do anything in the program while it sits there. You can use `psql` to import .csv or other text files a LOT faster. 11 million rows in 10 minutes is a lot better than 45 minutes for 100,000 rows in DBeaver. You can also just use it to write SQL.
+`psql` is a command line interface to PostgresSQL. You can use it run multiple files in a sequence or do bulk export/import of .csv's. You can read more about it [here](https://dataschool.com/learn-sql/export-to-csv-from-psql/). Importing a .csv in DBeaver can take hours and make it so you can't do anything in the program while it sits there. You can use `psql` to import .csv or other text files a LOT faster. 11 million rows in 10 minutes is a lot better than 45 minutes for 100,000 rows in DBeaver. You can also just use it to write SQL. ** NOTE: You need psql to be in your `$PATH` environment variable on Windows, so if you get an error, like command not found, you probably need Adriana to add it to your `$PATH`.
 
 #### Connecting 
 In Windows, open up command prompt and type:
