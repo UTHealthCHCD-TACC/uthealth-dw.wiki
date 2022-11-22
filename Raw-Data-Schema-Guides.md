@@ -1,13 +1,94 @@
 Guides for the raw data sources enrollment tables, dx codes, key fields, etc.
 
 # Optum
+Optum provides us with claims data that are stored in the schemas ```optum_dod``` and ```optum_zip```. The two schemas have almost identical designs with the main difference occurring in the enrollment tables, with ```optum_zip``` containing a member's 5-digit zip code while ```optum_dod``` contains a member's date of death and race.
+
+### Overview
+
+#### Tables
+
+|Table Name | Description |
+|-----------|-------------|
+|mbr_enroll | Enrollment table for Optum Zip |
+|mbr_enroll_r | Enrollment table for Optum DoD |
+|mbr_co_enroll | Continuous enrollment table for Optum Zip |
+|mbr_co_enroll_r | Continuous enrollment table for Optum DoD |
+|medical | claim detail table |
+|diagnostic | diagnosis table |
+|procedure | procedure table |
+|confinement | admission claim table|
+|rx | rx claim table|
+|lab_result | lab claim table| 
+|provider | provider information table |
+|provider_bridge | table to link providers from the ```medical``` table with the ```provider``` table |
+|lu_diagnosis | look up table for diagnostic codes |
+|lu_ndc | look up table for NDC codes |
+|lu_procedure | look up table for procedure codes | 
+
+#### Member and Claim Ids
+
+Overall, we can use the member id, ```patid```, to identify people. We can also use one of the claim ids to identify claims:
+- ```clmid``` in ```medical```, ```diagnostic```, ```procedure```, and ```rx```
+- ```conf_id``` in ```confinement```
+- ```labclmid``` in ```lab_result```
+
+#### mbr_enroll and mbr_co_enroll
+
+There are two enrollment tables for each of the datasets, one that describes a member's enrollment in a healthcare plan and another that describes continuous enrollment over a certain period of time. These tables provide members' enrollment information and some other demographic information.
+
+We can look at the ```eligeff``` and ```eligend``` columns in these tables to identify patients that were enrolled in a certain time period, usually using the ```mbr_co_enroll``` tables. This is also usually to ensure that we capture all of a patient's claims in a given time period and eliminate any bias estimate of their utilization. Let's look at the following example.
+
+```sql
+create table dev.cohort_ids
+(
+    select distinct patid
+      from optum_zip.mbr_co_enroll
+     where '01-01-2018' between eligeff and eligend
+       and '12-31-2018' between eligeff and eligend
+       and 2018 - yrdob >= 50
+)distributed by (patid);
+```
+
+Here we create a table that will store the cohort of members that meet the requirements of being continuous enrolled sometime during the 2018 calendar year, and were at least 50 years in the given year.
+
+#### Medical
+
+This table contains general information of a patient's claim such as first date of service (```fst_dt```), last date of service (```lst_dt```), place of service (```pos```), revenue code (```rvnu_cd```), and bill type (```bill_type```). This table also contains a patient's ID (```patid```) and a claim ID (```clmid```) which are crucial to linking patient information or other claim information from other tables such as the ```diagnostic``` and ```procedure``` tables. Also, there are claims dating all the way back to the calendar year 2007 which can be filtered by year using the ```year``` column.
+
+If we refer to the cohort we previously created, we can identify members that had an inpatient admission by using the columns in ```medical```. This can be done by running the following query:
+
+```sql
+select distinct m.patid,
+        m.fst_dt as admit_date, 
+        m.lst_dt as discharge_date
+  into dev.inp_admits
+  from optum_zip.medical m
+  join dev.cohort_ids e 
+    on e.patid = m.patid
+ where substring(m.bill_type,1,2) = '11' 
+   and year = 2018;
+```
+
+We can also a similar logic to identify members with ER visits using ```rvnu_cd``` and ```fst_dt``` during a certain period of time.
+
+```sql
+select distinct m.patid,
+        m.fst_dt as er_date
+  into dev.er_visits
+  from optum_zip.medical m
+  join dev.cohort_ids e 
+    on e.patid = m.patid
+ where rvnu_cd in ('0450','0451','0452','0456','0459') 
+   and fst_dt between '01-01-2018' and '12-31-2018';
+```
+
 
 # Truven
 
 # Medicare
 There are two schemas for Medicare: `medicare_texas` and `medicare_national`. `medicare_national` is the standard 5% sample that many claims based research uses. `medicare_texas` is specific to the organization and is a good number of all Texas Medicare Beneficiaries. The table names and variables are the same in both schemas. Like other raw data tables, variables may be in the text format. So, if you see `::text` or `::int`, that is the PostgreSQL shorthand for casting a variable.
 
-### Overiview
+### Overview
 
 #### Tables
 | table name                  | description                         |
