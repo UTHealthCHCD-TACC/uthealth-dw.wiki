@@ -97,8 +97,9 @@ addStyle(wb, sheet = 1, style = my_style, cols = 1:3, rows = 1:15, gridExpand=TR
 addStyle(wb, sheet = 1, style = my_style, cols = 1, rows = 2, stack=TRUE)
 
 ```
+Full list of arguments for createStyle [here](https://rdrr.io/cran/openxlsx/man/createStyle.html).
 
-Other useful formatting functions
+Other useful formatting functions:
 
 ```R
 #merge cells
