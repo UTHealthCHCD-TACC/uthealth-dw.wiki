@@ -13,7 +13,7 @@ new_df = starting_df %>%
     mutate(new_variable = variable1 + variable2) %>%  #creates a new variable
     rename(new_variable_name = old_variable_name)
 ```
-Using pipes, the '%>%' operator allows chaining of a sequence of operations, allowing us to avoid messy code, and makes it easy to add steps within a pipeline. This wiki won't exhaustively go into pipes notation as that is a very large topic, but it is included here for newer R coders who may not know it exists.
+Using pipes, the `%>%` operator allows chaining of a sequence of operations, allowing us to avoid messy code, and makes it easy to add steps within a pipeline. This wiki won't exhaustively go into pipes notation as that is a very large topic, but it is mentioned here for newer R coders who may not know it exists.
 
 Resources:
 Intro to pipes: https://www.datacamp.com/tutorial/pipe-r-tutorial
