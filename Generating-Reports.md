@@ -2,16 +2,16 @@
 
 # R
 ## Data manipulation
-For minor data manipulation, the base `R` package works just fine. However, pipes notation from the `magrittr` package* is useful for more advanced data manipulation and is more human-readable. Example:
+For minor data manipulation, the base `R` package works just fine. However, pipes notation from the `magrittr` package is useful for more advanced data manipulation and is more human-readable. Example:
 
 ```R
 #install tidyverse package
 if (!require("pacman")) install.packages("pacman")
 pacman::p_load(tidyverse)
-# Note that magrittr (pipes notation) is a part of the dplyr package
-# which is a part of the tidyverse
-# Tidyverse has a set of packages useful for data manipulation so
-# frequently it makes sense to just install the whole thing
+# Note that magrittr is the required package for '%>%' but other
+# functions (joins, selects, filters) require dplyr.
+# dplyr is part of tidyverse, which is a collection of useful data manipulation
+# packages, so it's easiest to just install the whole thing
 
 #sample pipes notation
 new_df = starting_df %>%
