@@ -2,9 +2,17 @@
 
 # R
 ## Data manipulation
-For minor data manipulation, the base `R` package works just fine. However, pipes notation from the `magrittr` package (included in `dplyr`) is useful for more advanced data manipulation and is more human-readable. Example:
+For minor data manipulation, the base `R` package works just fine. However, pipes notation from the `magrittr` package* is useful for more advanced data manipulation and is more human-readable. Example:
 
 ```R
+#install tidyverse package
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(tidyverse)
+# Note that magrittr (pipes notation) is a part of the dplyr package
+# which is a part of the tidyverse
+# Tidyverse has a set of packages useful for data manipulation so
+# frequently it makes sense to just install the whole thing
+
 #sample pipes notation
 new_df = starting_df %>%
     left_join(df2, by = c("key1" = "key2") %>%
@@ -15,11 +23,111 @@ new_df = starting_df %>%
 ```
 Using pipes, the `%>%` operator allows chaining of a sequence of operations, allowing us to avoid messy code, and makes it easy to add steps within a pipeline. This wiki won't exhaustively go into pipes notation as that is a very large topic, but it is mentioned here for newer R coders who may not know it exists.
 
-Resources:
-Intro to pipes: https://www.datacamp.com/tutorial/pipe-r-tutorial
-dplyr cheatsheet: https://www.rstudio.com/wp-content/uploads/2015/02/data-wrangling-cheatsheet.pdf
->(Note: the dplyr cheatsheet shows functions as they are used outside of pipes - using pipes notation, you don't have to keep specifying the dataframe you are operating on
+### Resources:
+* Intro to pipes: https://www.datacamp.com/tutorial/pipe-r-tutorial
+* dplyr cheatsheet: https://www.rstudio.com/wp-content/uploads/2015/02/data-wrangling-cheatsheet.pdf
+* Note: the dplyr cheatsheet shows functions as they are used outside of pipes - using pipes notation, you don't have to keep specifying the dataframe you are operating on
 
 ## Exporting as CSV
+Exporting tables as CSV is useful when you need files that are machine-readable. No packages are required for exporting as CSV.
+
+```R
+#Sample code to export as CSV
+write.csv(data_frame,"Q:\data.csv", row.names = FALSE)
+```
 
 ## Exporting as Excel spreadsheet
+Reporting as Excel spreadsheets is useful for human-readable documents with multiple sheets, formatting, colors, etc.
+
+* NOTE that downstream applications are not advised once you export as Excel!
+* Excel likes to auto-format data, including converting data that resembles dates into dates (even if they are not) and trimming leading zeroes.
+* Always check your output to make sure it exported properly
+
+### Required packages
+
+There are multiple options for exporting to Excel in R, but the `xlsx` package has a java dependency that causes problems on CHCD servers. Packages that do not rely on java are `openxlsx` and `readxl`. I've been using `openxlsx` so the following code will all be based on `openxlsx`.
+
+### Basic code
+Steps for exporting to .xlsx:
+1. Create a worksheet using `createWorkbook()`
+2. Add a worksheet using `addWorksheet()`
+3. Write to worksheet using `writeData()`
+4. [Optional] Add in formatting
+5. Save the Workbook using `saveWorkbook()`
+
+```R
+#install and load openxlsx
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(openxlsx)
+
+#Create workbook
+wb = createWorkbook()
+
+#Add worksheet
+addWorksheet(wb, sheetName = "My Sheet") #this is sheet 1
+addWorksheet(wb, sheetName = "Another Sheet") #this is sheet 2
+
+#write data for sheet 1
+writeData(wb, sheet = 1, "Some text to add", startCol=1, startRow=1)
+writeData(wb, sheet = 1, my_df, startCol=1, startRow=3)
+
+#write data for sheet 2
+writeData(wb, sheet = 2, "More text", startCol=1, startRow=1)
+writeData(wb, sheet = 2, another_df, startCol=1, startRow=3)
+
+#save workbook
+saveWorkbook(wb, file='Q:\my_workbook.xlsx', overwrite=TRUE)
+```
+### Formatting
+To increase human-readability, we can add in formatting and other things. To add formatting using `openxlsx`, you have to first define a style, and then define the cells to apply that style to. Colors used in styles can be defined using either named colors ([R colors cheatsheet](http://www.stat.columbia.edu/~tzheng/files/Rcolor.pdf)) or hexadecimal (Example: #EDB2EE, one generator is [here](https://htmlcolorcodes.com/))
+
+```R
+#define styles
+my_style = createStyle(fgFill = "lavenderblush", border="TopBottomLeftRight",  borderColour = "#000000", borderStyle="thin")
+bold = createStyle(textDecoration = c("BOLD"))
+
+#Add style to a single cell
+addStyle(wb, sheet = 1, style = my_style, cols = 1, rows = 2)
+
+#Add style to multiple cells (use gridExpand=TRUE)
+addStyle(wb, sheet = 1, style = my_style, cols = 1:3, rows = 1:15, gridExpand=TRUE)
+
+#"STACK" a style on top of an existing styled cell
+#This example makes the text in this styled cell bold
+addStyle(wb, sheet = 1, style = my_style, cols = 1, rows = 2, stack=TRUE)
+
+```
+
+Other useful formatting functions
+
+```R
+#merge cells
+mergeCells(wb, sheet = 1, cols = 1:3, rows = 1)
+
+#set column widths
+setColWidths(wb, sheet = 1, widths="auto", cols=1:15)
+
+#freeze panes
+freezePane(wb, sheet = 1, firstActiveRow=3)
+```
+
+
+## Note on relative paths
+When generating reports, hard-coding in the output locations of files can result in broken code if folder structure is changed. To avoid this, the `R` package `here` is useful for creating relative paths.
+
+```R
+#installing and loading required package
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(here)
+
+# defining the relative locations
+dir = here("outputs")
+path = here("outputs", "my_report.xlsx")
+
+# creates output folder if it does not exist
+dir.create(file.path(dir), showWarnings = FALSE)
+
+#save workbook to outputs folder
+saveWorkbook(wb, file=path, overwrite=TRUE)
+```
+The way the `here` package works is documented [here](https://here.r-lib.org/). The way I use it is to open up an R / R markdown file without a workspace being loaded. The `here` package will create the output folder in the same folder where the R / R markdown file came from.
