@@ -14,7 +14,7 @@ pacman::p_load(tidyverse)
 # packages, so it's easiest to just install the whole thing
 
 #sample pipes notation
-new_df = starting_df %>%
+new_df <- starting_df %>%
     left_join(df2, by = c("key1" = "key2") %>%
     select(variable1, variable2, variable3) %>%
     filter(variable1 < 10) %>%                        #similar to a where statement in SQL
@@ -64,7 +64,7 @@ if (!require("pacman")) install.packages("pacman")
 pacman::p_load(openxlsx)
 
 #Create workbook
-wb = createWorkbook()
+wb <- createWorkbook()
 
 #Add worksheet
 addWorksheet(wb, sheetName = "My Sheet") #this is sheet 1
@@ -86,8 +86,13 @@ To increase human-readability, we can add in formatting and other things. To add
 
 ```R
 #define styles
-my_style = createStyle(fgFill = "lavenderblush", border="TopBottomLeftRight",  borderColour = "#000000", borderStyle="thin")
-bold = createStyle(textDecoration = c("BOLD"))
+my_style <- createStyle(
+  fgFill = "lavenderblush",
+  border="TopBottomLeftRight",
+  borderColour = "#000000",
+  borderStyle="thin")
+
+bold <- createStyle(textDecoration = c("BOLD"))
 
 #Add style to a single cell
 addStyle(wb, sheet = 1, style = my_style, cols = 1, rows = 2)
@@ -112,7 +117,7 @@ mergeCells(wb, sheet = 1, cols = 1:3, rows = 1)
 setColWidths(wb, sheet = 1, widths="auto", cols=1:15)
 
 #freeze panes
-freezePane(wb, sheet = 1, firstActiveRow=3)
+freezePane(wb, sheet = 1, firstActiveRow = 3)
 ```
 
 
@@ -125,8 +130,8 @@ if (!require("pacman")) install.packages("pacman")
 pacman::p_load(here)
 
 # defining the relative locations
-dir = here("outputs")
-path = here("outputs", "my_report.xlsx")
+dir <- here("outputs")
+path <- here("outputs", "my_report.xlsx")
 
 # creates output folder if it does not exist
 dir.create(file.path(dir), showWarnings = FALSE)
