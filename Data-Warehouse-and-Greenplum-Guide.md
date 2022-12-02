@@ -254,7 +254,7 @@ psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W -f "O:\g
 ```
 #### Bonus: Using Metadata Tables To write bulk export Scripts
 
-
+Postgres has a number of metadata tables that can be very useful for trying to "automate" tasks, even if the automation actually means generating text for you to copy paste somewhere else. We'll call that "automation" in a pinch. Full details of how you can use information schemas and "dynamic" SQL in general to generate queries is here: , but for now, here is a specific example specific to writing a query to export a bunch of tables to .csv without having to individually write out each `\copy` command.
 
 Because there are escaped characters, it looks different than it will in a sql program.
 
