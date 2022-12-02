@@ -252,7 +252,44 @@ You can also run multiple scripts by specifying `-f` each time and the file at t
 ```
 psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\01-test-psql.sql" -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\02-test-psql.sql" -f "O:\github\uthealth-dw\greenplum\datawarehouse\scratch\psqltest\03-test-psql.sql"
 ```
+#### Bonus: Using Metadata Tables To write bulk export Scripts
 
+
+
+Because there are escaped characters, it looks different than it will in a sql program.
+
+``` sql
+select '\copy ' || 
+       table_schema || '.' || table_name ||
+       ' to ' || '''' || 
+       'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\' || table_name  || '.csv' ||
+       '''' || ';'
+  from information_schema."tables" 
+ where table_schema = 'dev'
+   and table_name like '%preg%' 
+   and table_name like '%jw%'
+ order by table_name ;
+````
+
+This generated the following nice output:
+
+```
+\copy dev.jw_preg_co_enrollment to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_co_enrollment.csv';
+\copy dev.jw_preg_confinement_2008 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2008.csv';
+\copy dev.jw_preg_confinement_2009 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2009.csv';
+\copy dev.jw_preg_confinement_2010 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2010.csv';
+\copy dev.jw_preg_confinement_2011 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2011.csv';
+\copy dev.jw_preg_confinement_2012 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2012.csv';
+\copy dev.jw_preg_confinement_2013 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2013.csv';
+\copy dev.jw_preg_confinement_2014 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2014.csv';
+\copy dev.jw_preg_confinement_2015 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2015.csv';
+\copy dev.jw_preg_confinement_2016 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2016.csv';
+\copy dev.jw_preg_confinement_2017 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2017.csv';
+\copy dev.jw_preg_confinement_2018 to 'A:\Users\jwozny\extracts\matasjl\extracts\csv\12-1-2022\jw_preg_confinement_2018.csv';`
+...
+...
+```
+I can paste that into a sql file and run from psql, with the instructions given above. There are more directions about using queries to generate SQL statements here:  
 
 
 ## Connecting from other programs
