@@ -289,8 +289,11 @@ This generated the following nice output:
 ...
 ...
 ```
-I can paste that into a sql file and run from psql, with the instructions given above. There are more directions about using queries to generate SQL statements here:  
+I can paste that into a sql file and run from psql, with the instructions given above. And now I've successfully created a large number of csv files without having to durdle with DBeaver. 
 
+<img src="https://user-images.githubusercontent.com/64114008/205320791-1d3292ee-a8ae-4cc9-b9c1-ec731a87a467.png" width="400">
+
+Importing is just a matter of changing `to` to `from`. There are more directions about using queries to generate SQL statements here:  
 
 ## Connecting from other programs
 
