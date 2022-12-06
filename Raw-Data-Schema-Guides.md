@@ -32,6 +32,8 @@ Overall, we can use the member id, ```patid```, to identify people. We can also 
 - ```conf_id``` in ```confinement```
 - ```labclmid``` in ```lab_result```
 
+**Note that `clmid` is not unique! They are re-used across years, so you need to join on `patid` and `clmid` when matching a claim in the `diagnostic` table with a claim in the `medical` table.**
+
 #### mbr_enroll and mbr_co_enroll
 
 There are two enrollment tables for each of the datasets, one that describes a member's enrollment in a healthcare plan and another that describes continuous enrollment over a certain period of time. These tables provide members' enrollment information and some other demographic information.
