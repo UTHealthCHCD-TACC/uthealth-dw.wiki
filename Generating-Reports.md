@@ -25,7 +25,7 @@ Using pipes, the `%>%` operator allows chaining of a sequence of operations, all
 
 **Hint**: Instead of typing `%>%` you can also press `ctrl`+`shift`+`M`
 
-### Resources:
+### Resources
 * Intro to pipes: https://www.datacamp.com/tutorial/pipe-r-tutorial
 * dplyr cheatsheet: https://www.rstudio.com/wp-content/uploads/2015/02/data-wrangling-cheatsheet.pdf
 * Note: the dplyr cheatsheet shows functions as they are used outside of pipes - using pipes notation, you don't have to specify the dataframe you are operating on
@@ -139,4 +139,25 @@ dir.create(file.path(dir), showWarnings = FALSE)
 #save workbook to outputs folder
 saveWorkbook(wb, file=path, overwrite=TRUE)
 ```
-The way the `here` package works is documented [here](https://here.r-lib.org/). The way I use it is to open up an R / R markdown file without a workspace being loaded. The `here` package will create the output folder in the same folder where the R / R markdown file came from.
+here() works a little differently if Github's involved - it likes to use the root folder of the Github branch as the top-level directory. The workaround for this is by using the `i_am()` function:
+
+```R
+# Example: your R markdown file is located in:
+# H:/Github/TopLevelFolder/yourproject/subfolder/subfolder2/mycode.Rmd
+
+#If we use the base here() function without any modifications...
+dir <- here()
+#dir directs to H:/Github/TopLevelFolder, which might not be where you want things to go
+
+#If you pass in just the file name of the R markdown file
+here::i_am("mycode.Rmd")
+dir <- here()
+# dir now will point to the folder where the code lives
+# dir = H:/Github/TopLevelFolder/yourproject/subfolder/subfolder2
+
+#You can control the layer to set as the root folder by passing relative paths to the i_am() function
+here::i_am("subfolder2/mycode.Rmd")
+dir <- here()
+#dir now will point to H:/Github/TopLevelFolder/yourproject/subfolder
+```
+Additional information on how the `here` package works is [here](https://here.r-lib.org/).
