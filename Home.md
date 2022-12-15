@@ -58,7 +58,7 @@ DBeaver (or a Windows firewall, we still need to figure out which) may believe a
 
 #### Granting Roles When Someone New Joins
 
-When someone new starts, they need to be assigned a role, which makes managing access a lot easier, versus granting individual access. For those not editing the `data_warehouse` schema or the raw data schemas, we use `uth_analyst`. So, for a new person, when they start, you (whoever is uth_dev or superuser) would want to:
+When someone new starts, they need to be assigned a role, which makes managing access a lot easier, versus granting individual access. For those not editing the `data_warehouse` schema or the raw data schemas, we use `uthealth_analyst`. So, for a new person, when they start, you (whoever is uthealth_dev or superuser) would want to:
 
 ``` sql
 grant uthealth_analyst to newpersonusername;
