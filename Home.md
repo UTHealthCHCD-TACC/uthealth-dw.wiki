@@ -61,5 +61,5 @@ DBeaver (or a Windows firewall, we still need to figure out which) may believe a
 When someone new starts, they need to be assigned a role, which makes managing access a lot easier, versus granting individual access. For those not editing the `data_warehouse` schema or the raw data schemas, we use `uth_analyst`. So, for a new person, when they start, you (whoever is uth_dev or superuser) would want to:
 
 ``` sql
-grant uth_analyst to newpersonusername;
+grant uthealth_analyst to newpersonusername;
 ```
