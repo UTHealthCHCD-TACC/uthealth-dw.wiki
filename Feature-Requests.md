@@ -1,0 +1,12 @@
+This page records the feature requests for the data_warehouse.
+
+**Statuses:**
+* Pending: This feature has not yet been added to the list of improvements for the next version
+* Approved: This feature HAS been added to the list of improvements for the next version
+* Added: This feature has been incorporated (date or version should be noted in comment)
+* Will not be incorporated [figure out a better name for this]
+
+| Date Requested | Feature   | Status | Comment |
+| -------- | ------------- | ------- | ------- |
+| 2/16/23  | Add claim_status to claim_detail and claim_header | Pending | | 
+|    |    |    |    |    |
