@@ -14,15 +14,29 @@ Github != Git, but using Github Desktop is our current practice. [Download it he
 
 ### Pull requests
 
-# Setting up the databases
+# Connecting to Greenplum using DBeaver
 
-To interact with the databases 
+First and foremost, these instructions assume you have already set up and activated your account with TACC. If not, contact your supervisor or an admin and we'll get that process started (usually ~24 hr turnaround).
 
-## Installing Drivers
+Open up DBeaver and select from the top menu Database -> New Database Connection. Change the database type to `All` and select Greenplum. Click on `Next`.
 
-## DBeaver 
+![image](https://user-images.githubusercontent.com/107161818/219792626-01624601-b691-4157-af0b-524a5bec208a.png)
 
-[Download the drivers folder](https://github.com/UTHealthCHCD-TACC/uthealth-dw/tree/master/greenplum/drivers/)
+Enter in the following information:
+* Host: greenplum01.corral.tacc.utexas.edu
+* Port: 5432
+* Database: uthealth
+
+then click on `Edit Driver Settings`
+
+![image](https://user-images.githubusercontent.com/107161818/219792855-1510837c-cac0-440a-960e-a3055302cbdc.png)
+
+Click `Add File`, then `Libraries`, and navigate to `C:\DBDrivers` (make sure you are doing this from terminal 4, 5, or 6). Change the file type filter to all, and then add the 3 *.jar files that start with 'post'. Remove any additional drivers, and then click `OK`.
+
+![image](https://user-images.githubusercontent.com/107161818/219793189-1a952a9d-5bb4-4457-9ed3-4fc6abe93c1a.png)
+
+At this point, you can click `Test Connection`, and if successful, click `Finish`.
+
 
 ### Basic Use 
 #### Executing Queries
