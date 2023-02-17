@@ -26,6 +26,7 @@ Enter in the following information:
 * Host: greenplum01.corral.tacc.utexas.edu
 * Port: 5432
 * Database: uthealth
+* Username / Password: These are your TACC credentials, not UTH credentials
 
 then click on `Edit Driver Settings`
 
