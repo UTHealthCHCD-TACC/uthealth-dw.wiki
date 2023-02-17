@@ -1,19 +1,27 @@
-
-## Connecting from other programs
-
 Stat programs are great for doing statistics, not processing giant amounts of data. But, the benefit of connecting to the database from a Stats program is that you can use the connection to run data intensive operations IN THE DATABASE, and store your smaller query results in an object in the stats program. For example, instead of running a query in DBeaver, waiting for it to export to CSV, and then importing your .csv to R every time you want to re-run your analysis, and then doing that again if the query changes, you can just run the SQL file or command from a stats program and pull the results right into your data frame or whatever it is you are using. Make your life easier! 
 
-### ODBC Connections
+# SAS
 
-### SAS
+To connect to Greenplum from SAS, first create an ODBC connection from Windows search for program -> ODBC Data Sources. Then click on `Add...` and scroll down to `SAS ACCESS to Greenplum`.
 
-With SAS, you will need to manually enter your password (need to confirm this) to connect to the database. This assumes you have ODBC connections set up, which is covered (need link here)
+![image](https://user-images.githubusercontent.com/107161818/219784518-a1dfc15c-6437-467e-b2da-abd78e6c995e.png)
+
+Enter the Host Name: `greenplum01.corral.tacc.utexas.edu` and Database Name `uthealth`. If you change the name of the data source, just remember to change it in the SAS code as well.
+
+![image](https://user-images.githubusercontent.com/107161818/219784570-f360760d-3a39-4fb1-bf2e-a31b545d36bb.png)
+
+Under security tab, change Encryption Method to `1-SSL` and uncheck `Validate Server Certificate.` You can Test Connection at this time, or just hit `OK`.
+
+![image](https://user-images.githubusercontent.com/107161818/219784609-7ce45969-956b-4d23-8c17-a67f5575c1c5.png)
+
+Then, from SAS, use the following code:
+
 ```
 libname src greenplm dsn=GreenplumSAS user=tacc_username password=tacc_password schema=table_name; 
 ```
+Be sure to replace the `tacc_username` and `tacc_password` with your actual TACC credentials.
 
-
-### R
+# R
 
 These instructions presuppose that you have an account set up with [TACC](https://portal.tacc.utexas.edu/) and have access to the SPH servers (4, 5, and 6). This code MUST be run from an R session on one of the servers, or else connection will not succeed.
 
@@ -21,7 +29,7 @@ The required packages for connecting to data_warehouse in R are [RPostgres](http
 
 Here are two options for password management:
 
-#### USING [RSTUDIOAPI](https://cran.rstudio.com/web/packages/rstudioapi/index.html) (asks for password every time but requires no setup)
+## USING [RSTUDIOAPI](https://cran.rstudio.com/web/packages/rstudioapi/index.html) (asks for password every time but requires no setup)
 
 To connect to TACC using a password prompt, repace `your_username` in the following code with your TACC username. When the code runs, a window will pop up asking for your TACC password.
 
@@ -40,7 +48,7 @@ tac <- dbConnect(RPostgres::Postgres(),
 				 
 ```
 
-#### USING [KEYRING](https://cran.r-project.org/web/packages/keyring/index.html) (saves password to OS)
+## USING [KEYRING](https://cran.r-project.org/web/packages/keyring/index.html) (saves password to OS)
 
 Keyring is a platform-independent package (works for R and Python, among others) that stores passwords to the operating system's credential store. More information can be found [here](https://cran.r-project.org/web/packages/keyring/index.html)
 
@@ -68,7 +76,7 @@ tac <- dbConnect(RPostgres::Postgres(),
 
 ```
 
-##### Useful DBI functions: (full documentation [here](https://dbi.r-dbi.org/reference/))
+### Useful DBI functions: (full documentation [here](https://dbi.r-dbi.org/reference/))
 
 ```R
 
@@ -88,20 +96,20 @@ if (dbIsValid(tac)) {dbDisconnect(tac)}
 
 ```
 
-#### Notes
+## Notes
 The most frequent error encountered is primarily due to TACC autodisconnecting after a certain amount of inactivity. Just connect again.
 
 You CAN connect to TACC through `odbc`, although it is not recommended, as writing tables is extremely slow through an `odbc` connection.
 
-### Python
+# Python
 
 Just like in R, there are several modules/packages thats allows us to connect to databases such as [pyodbc](https://github.com/mkleehammer/pyodbc) and [Psycopg](https://www.psycopg.org/docs/) with ```pyodbc``` having similar functionality to ```odbc```. Before explaining how to connect to databases, we need to first discuss how to set up the Python environment with the appropriate packages using [Anaconda](https://www.anaconda.com/). 
 
-#### Anaconda
+## Anaconda
 
 If you are not familiar with Anaconda, Anaconda is a package manager typically used for any sort of data science and data analysis task for ```Python``` and some other languages such as ```R```. Anaconda is already installed in all of the terminal servers, so the only thing we need to do is create our own environment with the packages we will be using. 
 
-##### Environments
+### Environments
 
 While Anaconda already comes installed with a base environment, this environment is shared with all other users which can cause dependency issues if we try modifying this environment. Anaconda does allow users to create their own Python environment by going into the command line and running the following command
 
@@ -121,7 +129,7 @@ After we finish creating an environment, we can switch from the base environment
 conda activate ENV_NAME
 ```
 
-##### Installing Packages
+### Installing Packages
 
 After creating our environment, we can view all of the packages installed in the environment using the command
 
@@ -149,7 +157,7 @@ pip install psycopg2
 
 Ideally, you should use ```conda``` to install any packages as it can better track the correct dependencies for packages installed using it. Also, we can search packages available through ```conda``` [here](https://anaconda.org/anaconda/repo) and for ```pip``` [here](https://pypi.org/project/pip-search/).
 
-#### USING [PSYCOPG](https://www.psycopg.org/docs/)
+## USING [PSYCOPG](https://www.psycopg.org/docs/)
 
 To connect to the database in TACC, we will use the ```psycopg2``` package as it is more straightforward to create a connection compared to ```pyodbc```. Just like with other database connection packages, we need to determine the host location, port, database, username, and password. Just like in R, we can use the ```keyring``` package to safely store our password and access when trying to connect to the database. The following example shows how to use ```psycopg2``` and ```keyring``` to connect to the database. You can also use [getpass](https://docs.python.org/3/library/getpass.html) to manually input the password securely.
 
