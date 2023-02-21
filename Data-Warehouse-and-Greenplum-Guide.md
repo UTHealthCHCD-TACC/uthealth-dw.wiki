@@ -136,7 +136,7 @@ create temporary table dev.mytemptable
 If you put it in the script... we won't have to bother you about it later! Everyone is happy. 
 
 ### Compression
-If you are making a large table, you may need to add compression so as to not take up too much space on the server. Read more about compression [here](https://gpdb.docs.pivotal.io/6-6/admin_guide/ddl/ddl-storage.html). If you are doing analytic type queries, use `orientation=column`. If you are going to be making a lot of updates to the table use `orientation=row`. Basically, if you are going to be make a table more than 5-10GB, please compress it. A compressed table with `compresslevel=5` can be 10x smaller than the uncompressed table.  
+If you are making a large table, large meaning hundreds of millions of rows, you may need to add compression so as to not take up too much space on the server. Read more about compression [here](https://gpdb.docs.pivotal.io/6-6/admin_guide/ddl/ddl-storage.html). If you are doing analytic type queries, use `orientation=column`. If you are going to be making a lot of updates to the table use `orientation=row`. Basically, if you are going to be make a table more than 5-10GB, please compress it. A compressed table with `compresslevel=5` can be 10x smaller than the uncompressed table.  
 
 
 ``` sql
