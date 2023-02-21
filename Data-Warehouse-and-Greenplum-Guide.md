@@ -84,11 +84,15 @@ Typically whatever your join key is, which is usually a member id or claim id, i
     where age_derived between 5 and 45
   distributed by (uth_member_id);
 
+  analyze dev.my_fake_enrollment_table;
+
   create table dev.my_fake_claims_table_er_visits as
   select uth_member_id
    from data_warehouse.claim_detail
    where revenue_cd = '0450'
    distributed by (uth_member_id);
+   
+   analyze dev.my_fake_claims_table_er_visits ;
 
 select *
   from dev.my_fake_enrollment_table a
