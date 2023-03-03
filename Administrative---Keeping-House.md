@@ -44,6 +44,13 @@ If you make a table someone else will be querying a lot, but not altering, use:
 grant select on schema.table to uthealth_analyst;
 ```
 
+### Retiring user access
 
+For users who have left, have a superuser use this code to change the owners of their tables to `uthealth_admin`.
 
+```sql
+select 'alter table ' || tablename || ' owner to uthealth_admin;'
+from pg_tables
+where tableowner = 'retired_username';
+```
 
