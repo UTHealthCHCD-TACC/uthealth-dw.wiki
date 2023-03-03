@@ -4,7 +4,7 @@ This page records the feature requests for the data_warehouse.
 * Pending: This feature has not yet been added to the list of improvements for the next version
 * Approved: This feature HAS been added to the list of improvements for the next version
 * Added: This feature has been incorporated (date or version should be noted in comment)
-* Will not be incorporated [figure out a better name for this]
+* Tabled: After consideration, this feature will not be incorporated (reason should be noted in comment)
 
 | Date Requested | Feature   | Status | Comment |
 | -------- | ------------- | ------- | ------- |
