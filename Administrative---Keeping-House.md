@@ -44,6 +44,22 @@ If you make a table someone else will be querying a lot, but not altering, use:
 grant select on schema.table to uthealth_analyst;
 ```
 
+### Checking existing user roles
+
+```sql
+SELECT r.rolname, r.rolsuper, r.rolinherit,
+  r.rolcreaterole, r.rolcreatedb, r.rolcanlogin,
+  r.rolconnlimit, r.rolvaliduntil,
+  ARRAY(SELECT b.rolname
+        FROM pg_catalog.pg_auth_members m
+        JOIN pg_catalog.pg_roles b ON (m.roleid = b.oid)
+        WHERE m.member = r.oid) as memberof
+, r.rolreplication
+FROM pg_catalog.pg_roles r
+WHERE r.rolname !~ '^pg_'
+ORDER BY 1;
+```
+
 ### Retiring user access
 
 For users who have left, have a superuser use this code to change the owners of their tables to `uthealth_admin`.
