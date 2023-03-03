@@ -53,4 +53,11 @@ select 'alter table ' || tablename || ' owner to uthealth_admin;'
 from pg_tables
 where tableowner = 'retired_username';
 ```
+If they also happen to be the owners of schemas, this code should help:
+```sql
+select 'alter schema ' || schema_name || ' owner to uthealth_admin;'
+from information_schema.schemata
+where schema_owner = 'retired_username';
+```
+
 
