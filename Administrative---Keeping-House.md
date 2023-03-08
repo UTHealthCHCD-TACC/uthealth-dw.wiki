@@ -2,20 +2,29 @@
 
 ## Roles and Privileges
 
-A nice guide on roles and privileges can be found in [official documentation](https://www.postgresql.org/docs/9.6/user-manag.html) as well as [here](https://www.postgresqltutorial.com/postgresql-administration/postgresql-grant/). 
+TACC/Greenplum SQL code for controlling user access: [here](https://github.com/UTHealthCHCD-TACC/uthealth-dw/blob/master/greenplum/dbadmin/permissions.sql)
+
+TACC/Greenplum user list is in shared Google Drive UTHealthDB > TACC Data Warehouse - User List.xlsx
+
+A nice guide on roles and privileges can be found in [official documentation](https://www.postgresql.org/docs/9.6/user-manag.html) as well as [here](https://www.postgresqltutorial.com/postgresql-administration/postgresql-grant/).
 
 ### Roles
 
-When someone new starts, they need to be assigned a role, which makes managing access a lot easier, versus granting individual access. For those not editing the `data_warehouse` schema or the raw data schemas, we use `uthealth_analyst`. This person would primarily be selecting from schemas and tables and creating tables in `dev`. So, for a new person, when they start, you (whoever is uthealth_dev or superuser) would want to:
+When someone new starts, they need to be assigned a role, which makes managing access a lot easier, versus granting individual access. The different role levels are:
+
+| Role_name | Permissions | Notes |
+| ---- | --- | --- |
+| uthealth_analyst | Read: all schemas / Write: dev, tableau | Default level of access for analysts |
+| uthealth_dev | All uthealth_analyst permissions plus write permissions for data_warehouse, dw_staging, qa_reporting, reference_tables, conditions, and public | Level of access needed for anyone actively working on improvements to data_warehouse/conditions |
+| uthealth_admin | All uthealth_dev permissions plus write permissions for raw data tables (Medicaid, Truven, etc.) | Level of access needed to load/modify raw data |
+| superuser | all uthealth_admin privileges + ability to assign privileges | Access to most server functions, although cannot grant superuser access to another user; this level of access is granted sparingly |
+| apcd | Read access to  only optum_zip and data_warehouse schemas, write access to dev schema | Level of access granted to apcd team members for testing purposes |
+
+Sql code to control permissions
 
 ``` sql
-grant uthealth_analyst to newpersonusername;
-```
-
-If the person is going to be working on ETL, you may want them to use the `uthealth_dev` role. 
-
-``` sql
-grant uthealth_dev to newpersonusername;
+grant role_name to user_name; --Grants a role to a users
+revoke role_name from user_name; --Revokes a role from a user
 ```
 
 ### Privileges
@@ -24,13 +33,13 @@ In the event that someone needs specific rights to a table, like just select, yo
 
 ``` sql
 GRANT INSERT, UPDATE, DELETE
-ON schema.table 
+ON schema.table
 TO username;
 ```
 
-The full list of privileges in listed in the documentation above. Ideally, you would always be able 
+The full list of privileges in listed in the documentation above. Ideally, you would always be able
 
-### When you make a table, remember to give permissions to it afterward. 
+### When you make a table, remember to give permissions to it afterward.
 
 If you make a table in the DW, you would want to assign ownership to the other developers:
 
@@ -75,5 +84,3 @@ select 'alter schema ' || schema_name || ' owner to uthealth_admin;'
 from information_schema.schemata
 where schema_owner = 'retired_username';
 ```
-
-
