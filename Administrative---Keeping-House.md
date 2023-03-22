@@ -18,7 +18,7 @@ When someone new starts, they need to be assigned a role, which makes managing a
 | uthealth_dev | All uthealth_analyst permissions plus write permissions for data_warehouse, dw_staging, qa_reporting, reference_tables, conditions, and public | Level of access needed for anyone actively working on improvements to data_warehouse/conditions |
 | uthealth_admin | All uthealth_dev permissions plus write permissions for raw data tables (Medicaid, Truven, etc.) | Level of access needed to load/modify raw data |
 | superuser | all uthealth_admin privileges + ability to assign privileges | Access to most server functions, although cannot grant superuser access to another user; this level of access is granted sparingly |
-| apcd | Read access to  only optum_zip and data_warehouse schemas, write access to dev schema | Level of access granted to apcd team members for testing purposes |
+| apcd_uthealth_analyst | Read access to  only optum_zip and data_warehouse schemas, write access to dev schema | Level of access granted to apcd team members for testing purposes |
 
 Sql code to control permissions
 
