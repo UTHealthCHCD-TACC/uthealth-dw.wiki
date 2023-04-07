@@ -25,15 +25,17 @@ Member Enrollment Monthly has been updated to include rows for members who have 
   - e.g. Member is enrolled March - August for 2020, but has a claim generated in January. A new row on the monthly enrollment table is created using data from fiscal_yearly table for 2020 with month_year_id = 202001
 - Members who DO NOT  have a matching record for that year or have never appeared on any enrollment table have member demographics pulled from
   - clm_proc/enc_proc tables (sex and dob - age is calculated)
-  - clm_header - clm_program_cd = 100 -> FFS
-  - enc_header - prog
 - Plan type
   - Plan type is always pulled from clm_header/enc_header (not fiscal_yearly table, even if data exists)
+    - clm_header - clm_program_cd = 100 -> FFS
+    - enc_header - prog
   - SMIB and HTW are left NULL
   - consequently, all imputed records are of data source `mdcd`
 - Created rows on the monthly enrollment table are identifed as
   - claim_created_flag (boolean) = `true`
-  - table_id_src = `imputed`
+  - table_id_src =
+    - `imputed` if pulled from yearly table
+    - `clm_proc` or `enc_proc` if pulled from one of those tables
 
 **For analyses requiring member enrollment, include:**
 
