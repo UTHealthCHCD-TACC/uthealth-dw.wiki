@@ -1,4 +1,4 @@
-This page records the feature requests for the data_warehouse.
+# Feature Requests
 
 **Statuses:**
 * Pending: This feature has not yet been added to the list of improvements for the next version
@@ -12,3 +12,7 @@ This page records the feature requests for the data_warehouse.
 | 2/16/23  | Add inpatient/outpatient indicator to claims tables  |  Pending | Inpatient can have >1 definition, so need to figure out logic |
 | 2/22/23  | Add county in enrollment tables | Pending |    |
 | 2/22/23  | Add age_group in enrollment tables | Pending | *only possible if there is a standard for age groups - need consults  |
+
+# Changelog
+
+04-07-2023
