@@ -17,8 +17,36 @@
 
 ## 04/07/2023
 
+**Relevance: MEDICAID ONLY**
+
+Member Enrollment Monthly has been updated to include rows for members who have claims generated in months where they do not have enrollment records based on these rules:
+
+- Members who have a matching record for the fiscal year but not the month claim was generated in will have their demographic information pulled from that year
+  - e.g. Member is enrolled March - August for 2020, but has a claim generated in January. A new row on the monthly enrollment table is created using data from fiscal_yearly table for 2020 with month_year_id = 202001
+- Members who DO NOT  have a matching record for that year or have never appeared on any enrollment table have member demographics pulled from
+  - clm_proc/enc_proc tables (sex and dob - age is calculated)
+  - clm_header - clm_program_cd = 100 -> FFS
+  - enc_header - prog
+- Plan type
+  - Plan type is always pulled from clm_header/enc_header (not fiscal_yearly table, even if data exists)
+  - SMIB and HTW are left NULL
+  - consequently, all imputed records are of data source `mdcd`
+- Created rows on the monthly enrollment table are identifed as
+  - claim_created_flag (boolean) = `true`
+  - table_id_src = `imputed`
+
+**For analyses requiring member enrollment, include:**
+
+```sql
+where claim_created_flag is NULL
+```
+
+
+
 
 ## 04/03/2023
+
+**Relevance: MEDICAID ONLY**
 
 Due to CHIP Perinatal being introduced, the following changes have been implemented on the monthly/yearly enrollment tables in the data_warehouse.
 
@@ -69,9 +97,10 @@ Previously, HTW and DUAL were both being cleaned by the ‘most prevalent, then 
 Example:
 Previously, someone who was enrolled in HTW for 3 months and STAR for 9 months would count as having been enrolled in STAR for 12 months for a given year. However, this has been changed so that the member would have two rows on the yearly table
 
-Data_source 	Member_id		months
-mdcd		12345			9
-mhtw		12345			3
+ | Data_source  | 	Member_id	 | 	months |
+ | ------------ | ------------ | ------- |
+ | mdcd	 | 	12345		 | 	9 |
+ | mhtw	 | 	12345		 | 	3 |
 
 Dual only had a slight change, which is in the case of ties. For example, previously, if someone had been enrolled 6 months dual and 6 months nondual with nondual enrollment in December (most recent), then they would be marked as nondual the whole year. The modified logic is:
 
@@ -103,9 +132,9 @@ Plan type mismatches are the highest prevalence, and are because on SPC-side the
 The other mismatches all cascade from that one difference. There may also be a very small number of age mismatches because of the difference in code used
 
 DW:
-extract( years from age(a.fy_end_date, dob)) as age_fy
+`extract( years from age(a.fy_end_date, dob)) as age_fy`
 
 SPC:
-Convert(int,round(datediff(month,convert(date,DOB,110),convert(date,CONCAT(ENRL_FY,’0831’),110))/12.,0,1)) as AGE
+`Convert(int,round(datediff(month,convert(date,DOB,110),convert(date,CONCAT(ENRL_FY,’0831’),110))/12.,0,1)) as AGE`
 
 Do note that 110/500000 is about 0.022%, which should not impact anyone’s results significantly.
