@@ -127,6 +127,9 @@ Update the ERD Column Maps to reflect changes
 	Change data_source to varchar instead of bpchar(4)
 	Change column order to make more sense
 
+### Claims and pharmacy tables
+The data source for claim_header, claim_detail, claim_diag, claim_icd_proc, and pharmacy_claims have all been changed to match the data source according to the monthly enrollment table (04-04-2023)
+
 ### QA:
 Jeff and I both independently implemented the logic on both the SPC side and TACC side. Spot-checking yearly records showed this mismatch rate out of a 500,000 row comparison:
 
