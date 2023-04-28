@@ -15,6 +15,23 @@
 
 # Changelog
 
+## 04/25/2023
+
+**Relevance: Optum**
+
+Optum raw tables have been updated for both the optum_zip and optum_dod schemas.
+
+Medical table: added column service_type, which is derived from TOS_CD and corresponds to column tos1 on SPC server. Used in calculating derived cost, and can take one of four values:
+- ANC - ancillary
+- FAC_IP - facility inpatient
+- FAC_OP - facility outpatient
+- PROF - professional
+
+
+Medical, Confinement, and RX tables - added following columns:
+- derv_cost: derived cost, equal to standard cost (std_cost) * cost_factor from ref_optum_cost_factor (depends on year and service type)
+- derv_cost_yr: updated to 2021, the year that the most recent cost factor table is based on
+
 ## 04/07/2023
 
 **Relevance: MEDICAID ONLY**
