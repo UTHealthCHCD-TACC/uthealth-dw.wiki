@@ -15,7 +15,24 @@
 
 # Changelog
 
-## 04/25/2023
+## 05/10/2023 Truven Q2 2022 data loaded into Data Warehouse
+
+**Relevance: Truven**
+
+Substantive Changes:
+* Truven data is recent up to Q2 2022
+* References to msclmid (which is not unique) have been changed to claim_id_derv, which is unique and is the concatenation of msclmid || enrolid || facprof.
+* Enrollment tables: Now include MSA column
+* Monthly enrollment: Age_derived has been changed to age_cy (variable renamed)
+* Yearly enrollment: Nulls are no longer considered when aggregating data for a year
+* Claims tables: Pay-related columns were incorrectly mapped - Fixed.
+* Claim_detail: fixed the way that stdprov converts to text (removed decimal)
+* Pharmacy_claims: Issue with rx_claim_ids mapping to > 1 uth_rx_claim_id fixed
+* Additional backend streamlining which doesn't bear mentioning
+
+Column maps have also been updated on CDEXTRA/Data-Management/Documentation/Data Dictionaries/Column Maps - Data Warehouse
+
+## 04/25/2023: Updated derived cost for Optum_zip and Optum_dod
 
 **Relevance: Optum**
 
@@ -32,7 +49,7 @@ Medical, Confinement, and RX tables - added following columns:
 - derv_cost: derived cost, equal to standard cost (std_cost) * cost_factor from ref_optum_cost_factor (depends on year and service type)
 - derv_cost_yr: updated to 2021, the year that the most recent cost factor table is based on
 
-## 04/07/2023
+## 04/07/2023: Imputed data added to DW Medicaid monthly enrollment
 
 **Relevance: MEDICAID ONLY**
 
@@ -61,9 +78,7 @@ where claim_created_flag is NULL
 ```
 
 
-
-
-## 04/03/2023
+## 04/03/2023: DW-Medicaid tables modified for Chip Perinatal
 
 **Relevance: MEDICAID ONLY**
 
