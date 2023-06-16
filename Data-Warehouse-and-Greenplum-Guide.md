@@ -175,7 +175,7 @@ There are all sorts of things to grant. Read about that [https://www.postgresqlt
 #### Connecting Basic
 In Windows, open up command prompt and type:
 ``` sql
-psql -h greenplum01.corral.tacc.uth.edu -d uthealth -U [username] -W
+psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U [username] -W
 ```
 It will prompt you for a password. You will get a connection message and it will open up a prompt, where you can execute regular commands or particular `psql` specific commands.
 
