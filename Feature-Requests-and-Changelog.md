@@ -12,8 +12,37 @@
 | 2/16/23  | Add inpatient/outpatient indicator to claims tables  |  Pending | Inpatient can have >1 definition, so need to figure out logic |
 | 2/22/23  | Add county in enrollment tables | Pending |    |
 | 2/22/23  | Add age_group in enrollment tables | Pending | *only possible if there is a standard for age groups - need consults  |
+| 06/23/23 | Add table_id_src to claim_diag | Pending
+| 06/23/23 | Smush 3 bill type columns into 1 column | Added
 
 # Changelog
+
+## 06/27/2023 Bill type now changed into a single column
+
+**Relevance: All**
+
+Previously, the claim_details table had 3 columns for bill type:
+  - bill_type_inst
+  - bill_type_class
+  - bill_type_freq
+
+These columns have now been smushed together to create the column `bill` which is varchar(4) but in practice 3-digit numeric. `bill_type_inst`, `bill_type_inst`, and `bill_type_inst` are now considered deprecated and will be removed at a later date to give users time to modify their code.
+
+## 06/27/2023 DW Medicare enrollment table refreshed
+
+**Relevance: Medicare**
+
+Substantive changes:
+  * Enrollment Tables:
+    * Fixed bug where enrollees with null in ptd_contract_id were excluded from table
+    * Fixed bug where enrollees in Medicare_Texas were excluded from Medicare_National enrollment table
+    * Columns age_months, age_cy, age_fy, table_id_src, member_id_src, load_date, and consecutive_enrolled_months have now been populated
+    * Calculation of age_cy tweaked slightly - previously was a simple difference between year(dob) and year, but current code calculates the age at end of calendar year and fiscal year for age_cy and age_fy, respectively
+    * Medicare part C enrollees now identified in column plan_type as per [RESDAC documentation](https://resdac.org/cms-data/variables/part-c-contract-number-january).
+    * DUAL is now a character variable rather than an int to accommodate the three designations for Medicare dual enrollment (specific to Medicare-Medicaid duals ONLY): 0 (Non-dual), 1 (Full dual), and P (Partial dual). See [RESDAC documentation](https://resdac.org/cms-data/variables/monthly-medicare-medicaid-dual-eligibility-code-january) for details.
+  * Other misc backend code improvements for sustainability and increased efficiency
+
+Please note that some cost-related columns in Medicare claims tables are mismapped - we are awaiting a reply from RESDAC to confirm correct mapping. For the time being, please use raw data for costs.
 
 ## 05/10/2023 Truven Q2 2022 data loaded into Data Warehouse
 
