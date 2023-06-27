@@ -33,8 +33,9 @@ In order to make life easier, in the `reference_tables` schema, there is a table
 
 ## Methodology
 
-* For each year: when a zip is split between multiple counties/other areas, take the area with the highest proportion of zip living in the area, given by `tot_ratio`. We do this because there may be instances where .03 of the population lives in one county and .93 in another. 
-* Then, across all years, get the most common other area.
+* For each year: when a zip is split between multiple counties/other areas, take the area with the highest proportion of zip living in the area, given by `tot_ratio` in the raw data in `crosswalk` schema. We do this because there may be instances where .03 of the population lives in one county and .93 in another. 
+* Then, across all years, get the most common other area and use that as the summary value for the refence table. 
+* Join all of the "most common" tables together into the final reference table and add the names
 
 ## Usage
 
