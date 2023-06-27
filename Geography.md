@@ -28,7 +28,7 @@ In order to make life easier, in the `reference_tables` schema, there is a table
 * `zcta`: a 5-digit code that maps to an actual areal representation (is an actual area) that maps to zip codes. Often this may be the same as the zip code, often it is not.
 * `city`
 * `state`: Two letter acronym, e.g., "TX"
-* `cbsa`: core based statistical area. Note: note all zip codes have these.
+* `cbsa`: core based statistical area. Note: not all zip codes have these.
 * `last_update`: the last time this table was updated
 
 ## Methodology
