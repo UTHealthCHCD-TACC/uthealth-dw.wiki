@@ -100,6 +100,8 @@ This would give you one `county_fips` per year that is the county that had the l
 
 Note, HUD data currently only goes up until 2021, so if you are doing 2022, use 2021 as a proxy for that year. 
 
+### TODO: Add weighting example 
+
 # TODO: GIS
 
 If you want to get actual GIS data for a report or study, our database contains spatial data operations that use PostGIS. This can be imported into R, QGIS, ArcGIS, or Python to avoid dealing with storing a bunch of shapefiles that take up space and add extraneous import/export steps to geographic work. Spatial data is stored in the `gis` schema on greenplum. 
