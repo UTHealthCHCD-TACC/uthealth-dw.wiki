@@ -8,7 +8,7 @@ In the database we have both _summary_ tables and the _full_ HUD data if you wan
 
 A few important things to know about zip codes:
 
-* Zip codes are not areas. They do not have a geographical definition (ZCTA do). Zip codes are postal routes. 
+* Zip codes are not areas. They do not have a geographic boundary (ZCTA do, more on that later). Zip codes are postal routes. 
 * Zip codes may span multiple counties or CBSA. They _may_ have many-to-many relationships.
 * Zip codes change over time 
 
