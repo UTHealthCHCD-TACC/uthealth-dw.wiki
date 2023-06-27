@@ -4,7 +4,7 @@ Much of our work involves reporting based on location. Most of our data's locati
 
 Data for our crosswalks primarily comes from [HUD](https://www.huduser.gov/portal/datasets/usps_crosswalk.html), the US Dept of Housting and Urban Development. We have specific data on Texas House and Senate Districts which were downloaded from [here](https://redistricting.capitol.texas.gov/Current-districts).
 
-In the database we have both _summary_ tables and the _full_ HUD data if you want specifics by year or to find detail on a zip code, for example if you want to do weighting. 
+In the greenplum database we have both _summary_ tables and the _full raw_ HUD data that is yearly. The raw data is reported by HUD quarterly, but we use the last the data from the last quarter of each year as the data for the year.  
 
 A few important things to know about zip codes:
 
@@ -12,7 +12,15 @@ A few important things to know about zip codes:
 * Zip codes may span multiple counties or CBSA. They _may_ have many-to-many relationships.
 * Zip codes change over time 
 
-There are 9-digit zip codes, but that is not covered here, as 5-digit is sufficient for the majority of our reporting, and is what is commonly provided by data sources. 
+There are 9-digit zip codes, but that is not covered here, as 5-digit is sufficient for the majority of our reporting and is what is commonly provided by data sources. 
+
+### Acronyms
+
+* `CBSA`: "Core-based statistical area (CBSA) is a U.S. geographic area defined by the Office of Management and Budget (OMB) that consists of one or more counties (or equivalents) anchored by an urban center of at least 10,000 people plus adjacent counties that are socioeconomically tied to the urban center by commuting." **Rural areas do not have CBSA. MSA's are a type of CBSA. They have a core population of >50,000.**
+* `CBSA_DIV`: In 2017, HUD introduced CBSA Divisions that partitioned some larger CBSAs into more "divisions." For example: Dallas FortWorth-Arlington, TX was split into Dallas-Plano-Irving, TX and FortWorth-Arlington-Grapevine, TX. The parent CBSA is still present, it can just be broken down further if wanted. There are no CBSA divisions in the Houston area, the only one in Texas is Dallas.
+* `ZCTA`: "ZIP Code Tabulation Areas (ZCTAs) are generalized areal representations of United States Postal Service (USPS) ZIP Code service areas." **They are polygons, so you can map them.** 
+* `FIPS`: Fips codes are the true unique identifier of a county. Use this for joining any county datasets, not names. 
+
 
 # Zip Code Summary Reference Table
 
@@ -43,14 +51,14 @@ In order to make life easier, in the `reference_tables` schema, there is a table
 
 # Crosswalk Schema
 
-If you want full crosswalk data on the Greenplum, you can use the `crosswalk` schema to get information on a yearly basis. They are crosswalks that go from zip to different other location definitions. More detail is given for those with area types some may not be familiar with: 
+If you want full crosswalk data on the Greenplum, you can use the `crosswalk` schema to get information on a yearly basis. They are crosswalks that go from zip to different other location definitions. 
 
-* `crosswalk.zip_cbsa`: "Core-based statistical area (CBSA) is a U.S. geographic area defined by the Office of Management and Budget (OMB) that consists of one or more counties (or equivalents) anchored by an urban center of at least 10,000 people plus adjacent counties that are socioeconomically tied to the urban center by commuting." **Rural areas do not have CBSA. MSA's are a type of CBSA. They have a core population of >50,000.**
-* `crosswalk.zip_cbsa_div`: In 2017, HUD introduced CBSA Divisions that partitioned some larger CBSAs into more "divisions." For example: Dallas FortWorth-Arlington, TX was split into Dallas-Plano-Irving, TX and FortWorth-Arlington-Grapevine, TX. The parent CBSA is still present, it can just be broken down further if wanted. There are no CBSA divisions in the Houston area, the only one in Texas is Dallas.
+* `crosswalk.zip_cbsa`: 
+* `crosswalk.zip_cbsa_div`: 
 * `crosswalk.zip_cd`: Mapping to US congressional districts. 
 * `crosswalk.zip_county`: This is a mapping to the FIPS code, if you want the name of the county, you will need to join to the `crosswalk.fips_countynames` table. 
-* `crosswalk.zip_tract`: Mapping to tracts. LOTS OF MANY TO MANYS.
-* `crosswalk.zipcodetozctacrosswalk`: "ZIP Code Tabulation Areas (ZCTAs) are generalized areal representations of United States Postal Service (USPS) ZIP Code service areas." **They are polygons, so you can map them.** But note, they do not look contiguous, like county shapes, and using them in GIS coding may require some massaging. If you want to get the actual polygons, for example to make a nice table (**in the database!**) you could import into QGIS or R without noodling with shapefiles, we have tables in our PostGIS schema: `gis.zcta510`. 
+* `crosswalk.zip_tract`: Mapping to tracts. Probably not used very often.
+* `crosswalk.zipcodetozctacrosswalk`: But note, they do not look contiguous, like county shapes, and using them in GIS coding may require some massaging. If you want to get the actual polygons, for example to make a nice table (**in the database!**) you could import into QGIS or R without noodling with shapefiles, we have tables in our PostGIS schema: `gis.zcta510`. 
 * `crosswalk.tx_house_districts`: Mapping to TX House districts. Would be useful to use for legislative dashboards without having to process that data outside the database. 
 * `crosswalk.tx_senate_districts`: Mapping to TX Senate districts. Would be useful to use for legislative dashboards without having to process that data outside the database. 
 
