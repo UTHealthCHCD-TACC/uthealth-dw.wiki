@@ -10,7 +10,7 @@ A few important things to know about zip codes:
 
 * Zip codes are not areas. They do not have a geographic boundary (ZCTA do, more on that later). Zip codes are postal routes. 
 * Zip codes may span multiple counties or CBSA. They _may_ have many-to-many relationships.
-* Zip codes change over time 
+* Zip codes change over time. One may be allocated to one county in one year and later be allocated to a different county later. (It is not super common, but it happens).
 
 There are 9-digit zip codes, but that is not covered here, as 5-digit is sufficient for the majority of our reporting and is what is commonly provided by data sources. 
 
