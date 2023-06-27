@@ -29,7 +29,10 @@ In order to make life easier, in the `reference_tables` schema, there is a table
 * `city`
 * `state`: Two letter acronym, e.g., "TX"
 
-The source data is given by year. So the value for `county_fips` in the `ref_zip_code`: for each zip code, the count for each county that might be mapped to that county was taken across all years. Then the most common county value was taken. This is our approximation of the _most likely_ county for that zip code. 
+## Methodology
+
+* For each year: when a zip is split between multiple counties/other areas, take the area with the highest proportion of zip living in the area, given by `tot_ratio`. We do this because there may be instances where .03 of the population lives in one county and .93 in another. 
+* Then, across all years, get the most common other area.
 
 ## Usage
 
