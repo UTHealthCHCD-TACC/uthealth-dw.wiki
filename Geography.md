@@ -4,7 +4,7 @@ Much of our work involves reporting based on location. Most of our data's locati
 
 Data for our crosswalks primarily comes from [HUD](https://www.huduser.gov/portal/datasets/usps_crosswalk.html), the US Dept of Housting and Urban Development. We have specific data on Texas House and Senate Districts which were downloaded from [here](https://redistricting.capitol.texas.gov/Current-districts).
 
-In the greenplum database we have both _summary_ tables and the _full raw_ HUD data that is yearly. The raw data is reported by HUD quarterly, but we use the last the data from the last quarter of each year as the data for the year.  
+In the greenplum database we have both _summary_ tables (one-to-one mapping) across all years and the _full raw_ HUD data (many-to-many and one-to-one) that is yearly. The raw data is reported by HUD quarterly, but we use the last the data from the last quarter of each year as the data for the year.  
 
 A few important things to know about zip codes:
 
@@ -24,11 +24,13 @@ There are 9-digit zip codes, but that is not covered here, as 5-digit is suffici
 
 # Zip Code Summary Reference Table
 
+In order to make life easier, in the `reference_tables` schema, there is a table `ref_zip_code` that has boiled down Housing and Urban Development crosswalks into a one-to-one mapping table. (**Note this table also exists on the SQL Server in `CHCDWORK.dbo.ref_zip_code`**). 
+
 Because we are often doing general reporting, and zip codes may have several many-to-many relationships, it is useful to use a summary table that gives the _most likely_ county for a given zip code. Mapping 5-digit zip code to the county it most likely "in" is _good enough_ in many situations.
 
 How important capturing the nuance of zip codes is depends on the project. The many-to-many issues could introduce a lot of unnecessary logic to a simple report, whereas a research study might need the specific zip code mapping for a given year, or you may need to do weighting. 
 
-In order to make life easier, in the `reference_tables` schema, there is a table `ref_zip_code` that has boiled down Housing and Urban Development crosswalks into a one-to-one mapping table. (**Note this table also exists on the SQL Server in `CHCDWORK.dbo.ref_zip_code`**). The reference table contains: 
+The reference table contains: 
 
 * `zip`: a unique 5-digit identifier
 * `county_fips`: a unique integer identifier for each county
