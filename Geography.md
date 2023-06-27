@@ -41,7 +41,7 @@ In order to make life easier, in the `reference_tables` schema, there is a table
 
 ## Methodology
 
-* For each year: when a zip is split between multiple counties/other areas, take the area with the highest proportion of zip living in the area, given by `tot_ratio` in the raw data in `crosswalk` schema. We do this because there may be instances where .03 of the population lives in one county and .93 in another. 
+* For each year: when a zip is split between multiple counties/other areas, take the area with the highest proportion of addresses in the mapped variable, given by `tot_ratio` in the raw data. We do this because there may be instances where .03 of the population lives in one county and .93 in another. 
 * Then, across all years, get the most common other area and use that as the summary value for the refence table. 
 * Join all of the "most common" tables together into the final reference table and add the names
 
@@ -53,12 +53,12 @@ In order to make life easier, in the `reference_tables` schema, there is a table
 
 If you want full crosswalk data on the Greenplum, you can use the `crosswalk` schema to get information on a yearly basis. They are crosswalks that go from zip to different other location definitions. 
 
-* `crosswalk.zip_cbsa`: 
-* `crosswalk.zip_cbsa_div`: 
+* `crosswalk.zip_cbsa`: Mapping to cbsa's. Note, MSAs are included in this list. 
+* `crosswalk.zip_cbsa_div`: Mapping to the cbsa divisions, which exist from 2017 on.
 * `crosswalk.zip_cd`: Mapping to US congressional districts. 
 * `crosswalk.zip_county`: This is a mapping to the FIPS code, if you want the name of the county, you will need to join to the `crosswalk.fips_countynames` table. 
 * `crosswalk.zip_tract`: Mapping to tracts. Probably not used very often.
-* `crosswalk.zipcodetozctacrosswalk`: But note, they do not look contiguous, like county shapes, and using them in GIS coding may require some massaging. If you want to get the actual polygons, for example to make a nice table (**in the database!**) you could import into QGIS or R without noodling with shapefiles, we have tables in our PostGIS schema: `gis.zcta510`. 
+* `crosswalk.zipcodetozctacrosswalk`: Zip to ZCTA. Some zips will have ZCTA with the same values, some will not. If you want to get the actual polygons, for example to make a nice table (**in the database!**) you could import into QGIS or R without noodling with shapefiles, we have tables in our PostGIS schema: `gis.zcta510`. 
 * `crosswalk.tx_house_districts`: Mapping to TX House districts. Would be useful to use for legislative dashboards without having to process that data outside the database. 
 * `crosswalk.tx_senate_districts`: Mapping to TX Senate districts. Would be useful to use for legislative dashboards without having to process that data outside the database. 
 
@@ -74,6 +74,29 @@ There are also "backwards" crosswalks that go from the other locations to zip co
 Names tables:
  * `crosswalk.fips_countynames`
 
+### Ratio Variables
+
+Zip codes may exist in multiple counties, cities, or other locations. The tables in `crosswalk` contain `_ratio` variables that give a **proportion of addresses** in one area that are in the mapping variable area. If working on a zip -> other table, such as `zip_cbsa`, the ratio is the proportion of addresses with that zip in that rows cbsa. In a "backwards" table, such as `cbsa_zip`, the `_ratio` variable would represent the proportion of that cbsa in that zip. `res_ratio` represents the ratio for residences, `bus_ratio` for businesses, `oth_ratio` for other, and `tot_ratio` is an aggregation of all addresses.
+
+### Using the tables
+
+If you are doing a specific research study that involves mapping a cohort over time, you may want to use the original `crosswalk` data. In that case, you would join on year for the year of utilization you are studying. If you want a zip -> county mapping and want a one to one match, you would need to sort out the many-to-many matches by using the `_ratio` variables to choose the "most likely" county. The easiest way to do that would be to use a SQL window function:
+
+```sql 
+with paritioned as 
+( 
+ select *, row_number () over (partition by zip, year order by tot_ratio desc) as rn
+   from crosswalk.zip_county 
+   where zip is not null
+)
+select zip, county_fips , year
+  from paritioned 
+  where rn = 1;
+``` 
+
+This would give you one `county_fips` per year that is the county that had the largest amount of addresses from that zip. 
+
+Note, HUD data currently only goes up until 2021, so if you are doing 2022, use 2021 as a proxy for that year. 
 
 # TODO: GIS
 
