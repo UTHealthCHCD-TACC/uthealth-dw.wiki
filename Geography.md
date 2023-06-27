@@ -8,7 +8,7 @@ In the database we have both _summary_ tables and the _full_ HUD data if you wan
 
 A few important things to know about zip codes:
 
-* Zip codes are not areas. They do not have a geographical definition. They are postal routes. 
+* Zip codes are not areas. They do not have a geographical definition (ZCTA do). Zip codes are postal routes. 
 * Zip codes may span multiple counties or CBSA. They _may_ have many-to-many relationships.
 * Zip codes change over time 
 
@@ -21,7 +21,7 @@ How important capturing the nuance of zip codes is depends on the project. The m
 In order to make life easier, in the `reference_tables` schema, there is a table `ref_zip_code` that has boiled down Housing and Urban Development crosswalks into a one-to-one mapping table. (Note this table also exists on the SQL Server in `CHCDWORK.dbo.ref_zip_code`). The reference table contains: 
 
 * `zip`: a unique 5-digit identifier
-* `county_fips`: a unique identifier for each county
+* `county_fips`: a unique integer identifier for each county
 * `county_name`: the name that the FIPS code refers to
 * `zcta`: a 5-digit code that maps to an actual areal representation (is an actual area) that maps to zip codes. Often this may be the same as the zip code, often it is not.
 * `city`
