@@ -17,17 +17,6 @@
 
 # Changelog
 
-## 06/27/2023 Bill type now changed into a single column
-
-**Relevance: All**
-
-Previously, the claim_details table had 3 columns for bill type:
-  - bill_type_inst
-  - bill_type_class
-  - bill_type_freq
-
-These columns have now been smushed together to create the column `bill` which is varchar(4) but in practice 3-digit numeric. `bill_type_inst`, `bill_type_inst`, and `bill_type_inst` are now considered deprecated and will be removed at a later date to give users time to modify their code.
-
 ## 06/27/2023 DW Medicare enrollment table refreshed
 
 **Relevance: Medicare**
