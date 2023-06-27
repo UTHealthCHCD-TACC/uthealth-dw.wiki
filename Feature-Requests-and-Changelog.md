@@ -13,7 +13,7 @@
 | 2/22/23  | Add county in enrollment tables | Pending |    |
 | 2/22/23  | Add age_group in enrollment tables | Pending | *only possible if there is a standard for age groups - need consults  |
 | 06/23/23 | Add table_id_src to claim_diag | Pending
-| 06/23/23 | Smush 3 bill type columns into 1 column | Added
+| 06/23/23 | Smush 3 bill type columns into 1 column | Approved
 
 # Changelog
 
