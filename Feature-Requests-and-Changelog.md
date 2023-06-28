@@ -12,8 +12,8 @@
 | 2/16/23  | Add inpatient/outpatient indicator to claims tables  |  Pending | Inpatient can have >1 definition, so need to figure out logic |
 | 2/22/23  | Add county in enrollment tables | Pending |    |
 | 2/22/23  | Add age_group in enrollment tables | Pending | *only possible if there is a standard for age groups - need consults  |
-| 06/23/23 | Add table_id_src to claim_diag | Pending
-| 06/23/23 | Smush 3 bill type columns into 1 column | Approved
+| 06/23/23 | Add table_id_src to claim_diag and claim_icd_proc | Pending
+| 06/23/23 | Smush 3 bill type columns into 1 column | Added
 
 # Changelog
 
