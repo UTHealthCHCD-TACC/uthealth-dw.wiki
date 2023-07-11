@@ -17,6 +17,11 @@
 
 # Changelog
 
+## 07/11/2023 Truven raw data refreshed for 2022 Q1-Q3
+**Relevance: Truven**
+
+Truven raw data has been refreshed for 2022 Q1-Q3, and rowcounts have been verified.
+
 ## 06/28/2023 Bill type now changed into a single column
 
 **Relevance: All**
