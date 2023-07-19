@@ -182,9 +182,17 @@ connection = psycopg2.connect(database=database,
                             port=port,
                             password=keyring.get_password(system, username))
 
+# You can also write the connection settings like this
+connection = psycopg2.connect(f'''database={database} host={host} user={username} port={port} password={keyring.get_password(system, username)}''')
+
 connection.autocommit = True # Commits after every transaction
 ```
 
+There are also additional parameters you can add to the connect function to configure the connection to the database server. You can view these parameters [here](https://www.postgresql.org/docs/9.4/libpq-connect.html) in section **31.1.2 Parameter Key Words**. These parameters can be useful when you want to create a stable connection when running scripts with long running queries. For example, the following line shows how to add the ```keepalives``` and other parameters to allow the script to check if the connection is active while it is running.
+
+```Python
+connection = psycopg2.connect(f'''database={database} host={host} user={username} port={port} password={keyring.get_password(system, username)} keepalives=1 keepalives_idle=30 keepalives_interval=10''')
+```
 Once connected to the database, there are multiple ways to run queries and retrieve results. Typically we can just use ```psycopg2``` to create cursor which runs the query that we pass to it. Once the cursor executes the query, it will return the results in the form of a tuple but it will not return the names of the columns. The following is a simple example on how to execute a SQL query and retrieving the results.
 
 ```Python
