@@ -21,7 +21,7 @@
 **Relevance: Medicare, Medicaid**
 
 * Medicare raw data `mbsf_summary` previously had outdated data loaded for 2019
-  * This data has been removed and replaced with the correct data
+  * Outdated data has been removed and replaced with the correct data
   * [[ticket](https://github.com/UTHealthCHCD-TACC/uthealth-dw/issues/48)]
 
 * Medicaid raw data table `chip_uth` has been deleted.
