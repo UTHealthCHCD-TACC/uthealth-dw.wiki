@@ -17,6 +17,17 @@
 
 # Changelog
 
+## 07/26/2023 2 minor changes to data
+**Relevance: Medicare, Medicaid**
+
+* Medicare raw data `mbsf_summary` previously had outdated data loaded for 2019
+  * This data has been removed and replaced with the correct data
+  * [[ticket](https://github.com/UTHealthCHCD-TACC/uthealth-dw/issues/48)]
+
+* Medicaid raw data table `chip_uth` has been deleted.
+  * Replacement table `chip_enrl` introduced in April 2023
+    * same as `chip_uth` except it has risk_group_cd and chip_per_fl, which lets you identify CHIP Perinatal enrollees
+
 ## 07/11/2023 Truven raw data refreshed for 2022 Q1-Q3
 **Relevance: Truven**
 
