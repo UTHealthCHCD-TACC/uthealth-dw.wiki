@@ -37,4 +37,6 @@ There are several steps involved in refreshing the raw data schemas in the `uthe
 
 #### Verify File Counts
 
-You need to verify that the right number of rows have been updated. Optum sends an excel with row counts. There is a script to compare this sheet with the greenplum counts in [ add link here ]. For `truven`, we can count the rows in the csv's sent to TACC and compare to the GP counts.
+You need to verify that the right number of rows have been updated.
+* Optum sends an excel with row counts. There is a script to compare this sheet with the greenplum counts in [ add link here ]
+* Truven's rowcounts are part of the data quality reports (Truven drive > Data Dictinoary > [Each round of data has its own folder] > Data Quality Reports)
