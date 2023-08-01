@@ -17,6 +17,10 @@
 
 # Changelog
 
+## 08/01/2023
+**Relevance: Medicaid**
+* Medicaid raw data has been updated for FY2022 and rowcounts have been verified
+
 ## 07/26/2023 2 minor changes to data
 **Relevance: Medicare, Medicaid**
 
