@@ -87,6 +87,10 @@ select distinct m.patid,
 
 # Truven
 
+Truven has a well-documented data dictionary, located on the Truven drive under T:\Data Dictionary\MScan Doc for U of Tx [year-mo]\4 - Data Dictionary
+
+Note that payment data for Truven arrives on a lag, typically with Q4 of any given year.
+
 # Medicare
 There are two schemas for Medicare: `medicare_texas` and `medicare_national`. `medicare_national` is the standard 5% sample that many claims based research uses. `medicare_texas` is specific to the organization and is a good number of all Texas Medicare Beneficiaries. The table names and variables are the same in both schemas. Like other raw data tables, variables may be in the text format. So, if you see `::text` or `::int`, that is the PostgreSQL shorthand for casting a variable.
 
