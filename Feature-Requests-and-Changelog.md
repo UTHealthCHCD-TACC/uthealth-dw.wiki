@@ -12,10 +12,27 @@
 | 2/16/23  | Add inpatient/outpatient indicator to claims tables  |  Pending | Inpatient can have >1 definition, so need to figure out logic |
 | 2/22/23  | Add county in enrollment tables | Pending |    |
 | 2/22/23  | Add age_group in enrollment tables | Pending | *only possible if there is a standard for age groups - need consults  |
-| 06/23/23 | Add table_id_src to claim_diag and claim_icd_proc | Pending
+| 06/23/23 | Add table_id_src to claim_diag | Added
 | 06/23/23 | Smush 3 bill type columns into 1 column | Added
+| 09/20/23 | Add claim_status to pharmacy_claims for Medicaid | Added
 
 # Changelog
+
+## 09/20/2023
+**Relevance: Medicaid**
+
+Medicaid data in data_warehouse has been updated for FY 2022.
+
+Substantive changes:
+* Previously, the dim_uth tables only had `mdcd` as data source even if the claim or member should have been listed as 'mhtw' or 'mcpp'. This has now been fixed.
+  * In order to fix this, Medicaid members who have been in more than one demographic now have TWO distinct `uth_member_ids`
+  * This fixes the issue of missing `uth_member_ids` when joining on `data_source`
+  * If doing analysis on Medicaid and you DON'T want to exclude HTW or CHIP Perinatal, you'll have to use the `member_id_src` column.
+* `claim_status` has been added to pharmacy_claims (only Medicaid has this column populated, currently). You can now distinguish between paid pharmacy claims and revoked/denied claims.
+* As a reminder, the monthly enrollment tables contain imputed enrollment data for records that do not match enrollment tables.
+  * You can distinguish these claim-created records using the `claim_created_flag` column (TRUE means records are not from the enrollment table.)
+  * About 25% of records are for people who are in enrollment table, but are not listed for that year-month (The remaining 75% are for people who do not appear on enrollment tables at all)
+  * These records represent < 1% of all rows
 
 ## 08/03/2023
 **Relevance: Truven**
