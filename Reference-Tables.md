@@ -9,4 +9,5 @@
 | Medicaid - CHIP Perinatal | mcpp | Medicaid CHIP Perinatal
 | Optum with DOD | optd | Optum data with dates of death but no zip codes
 | Optum with zip code | optz | Optum data with zip codes but no date of death
-| Truven | truv | Truven data
+| Truven Commercial | truc | Truven commercial 
+| Truven Medicare Advantage| trum | Truven Medicare Advantage 
