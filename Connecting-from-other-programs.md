@@ -106,15 +106,15 @@ You CAN connect to TACC through `odbc`, although it is not recommended, as writi
 There are a million ways to set your environment up for coding in Python, but here's one that works:
 
 ## Set up your conda environment
-  * Make a copy of this .yml file and make sure you where you put it
+  * Make a copy of [this](https://github.com/UTHealthCHCD-TACC/uthealth-dw/blob/master/greenplum/python_scripts/uth_helpers/xz_env.yml) .yml file and make sure you know where you put it
       * This .yml file initializes your conda environment with the packages it needs so you don't have to install each one individually
-      * Change two instances of `xz_env` to an environment name of your choosing
-        * at the top where it says `name: xz_env`
-        * at the bottom where it says `prefix: C:\Users\xzhang3\.conda\envs\xz_env`
-      * Change the name of the file to match your environment name
+      * You can't use it yet though - you need to first change two instances of `xz_env` to an environment name of your choosing
+        * at the top where it says `name: xz_env` --> `name: your_env_name`
+        * at the bottom where it says `prefix: C:\Users\xzhang3\.conda\envs\xz_env` --> `prefix: C:\Users\xzhang3\.conda\envs\your_env_name`
       * Save the file
+      * Change the name of the .yml file to match your environment name
   * From start menu, search for `Anaconda Prompt` and open it
- 
+
     * ![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/107161818/4695ce49-1c85-442a-b485-44d0182f21d8)
     * Run the command:
     ```
@@ -202,7 +202,9 @@ There are also additional parameters you can add to the connect function to conf
 connection = psycopg2.connect(f'''database={database} host={host} user={username} port={port} password={keyring.get_password(system, username)} keepalives=1 keepalives_idle=30 keepalives_interval=10''')
 ```
 ## Alternate way to connect to GP
-Sometimes you don't want a giant block of code defining your connection at the top of every script. 
+Sometimes you don't want a giant block of code defining your connection at the top of every script.
+
+[link](https://github.com/UTHealthCHCD-TACC/uthealth-dw/tree/master/greenplum/python_scripts/uth_helpers)
 
 ## Running Queries
 
