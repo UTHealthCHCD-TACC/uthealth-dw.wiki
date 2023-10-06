@@ -117,7 +117,7 @@ While Anaconda already comes installed with a base environment, this environment
 conda create --name ENV_NAME
 ```
 
-Note that if you get an error that says "conda is not recognized as an internal or external command" then that means you need to add some folders to your user's PATH environment variables -- see [this section]
+Note that if you get an error that says "conda is not recognized as an internal or external command" then that means you need to add some folders to your user's PATH environment variables -- see [this section](https://github.com/UTHealthCHCD-TACC/uthealth-dw/wiki/Connecting-from-other-programs#adding-pythonconda-to-path-environment-variables)
 
 Once we run this command, we create an environment using the default environment configuration set up by Anaconda. This means that the environment will install the Python version that was included with Anaconda along with multiple data analysis packages such as ```numpy```, ```pandas```, and ```jupyter```. This environment is also stored locally into your user profile in the connected terminal server, meaning that no other user should have access to your environment and you will not have access to this environment if you log in to a different terminal. If we want to install a specific version of Python or a specific package at the time of creating the conda environment we can modify the previous command as follows
 
@@ -239,5 +239,7 @@ highlight Path then 'Edit', 'New,' and add in these two paths on separate lines:
   C:\ProgramData\Anaconda3\Scripts
   ```
 _Note that python.exe is in `C:\ProgramData\Anaconda3` and conda.exe is in `C:\ProgramData\Anaconda3\Scripts`. If for some reason your Anaconda install isn't in the default folders then you need to go hunt down what folders those executables ended up in._
+
+![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/107161818/df841762-385f-4ae3-9906-146139520e7f)
 
 OK your way out of both windows. Try running commands through command prompt again - it should work this time!
