@@ -103,9 +103,9 @@ You CAN connect to TACC through `odbc`, although it is not recommended, as writi
 
 # Python
 
-There are a million ways to do this in Python, but here's one that works:
+There are a million ways to set your environment up for coding in Python, but here's one that works:
 
-* Set up your conda environment
+## Set up your conda environment
   * Make a copy of this .yml file and make sure you where you put it
       * This .yml file initializes your conda environment with the packages it needs so you don't have to install each one individually
       * Change two instances of `xz_env` to an environment name of your choosing
@@ -114,14 +114,16 @@ There are a million ways to do this in Python, but here's one that works:
       * Change the name of the file to match your environment name
       * Save the file
   * From start menu, search for `Anaconda Prompt` and open it
+ 
+    * ![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/107161818/4695ce49-1c85-442a-b485-44d0182f21d8)
     * Run the command:
     ```
     conda env create --file C:\your\file\location\xz_env.yml
     ```
     (Make sure you change the file location to the .yml file you just edited)
   * Wait patiently while your packages get installed
-  * Sometime in the middle it'll ask for admin access for python.exe - just hit 'NO' (you'll need to hit enter for it to continue after this)
-  * Once everything's done installing, you'll be asked to activate environment
+  * Sometime in the middle it'll ask for admin access for python.exe - just hit 'NO' (you'll need to hit enter to continue after this)
+  * Once everything's done installing, you'll be asked to activate your newly created environment
   * Run command `conda activate your_env_name`
   * You'll know it worked if you see something that looks like this:
 
@@ -135,7 +137,7 @@ After creating our environment, we can view all of the packages installed in the
 conda list
 ```
 
-If you need to install any other packages after creating your environment, use `conda` to install it. First, search for it by by running
+If you need to install any other packages after creating your environment, use `conda` to install it. For example, if psychopg2 isn't installed,  search for it by by running
 
 ```
 conda search psycopg2
@@ -199,6 +201,11 @@ There are also additional parameters you can add to the connect function to conf
 ```Python
 connection = psycopg2.connect(f'''database={database} host={host} user={username} port={port} password={keyring.get_password(system, username)} keepalives=1 keepalives_idle=30 keepalives_interval=10''')
 ```
+## Alternate way to connect to GP
+Sometimes you don't want a giant block of code defining your connection at the top of every script. 
+
+## Running Queries
+
 Once connected to the database, there are multiple ways to run queries and retrieve results. Typically we can just use ```psycopg2``` to create cursor which runs the query that we pass to it. Once the cursor executes the query, it will return the results in the form of a tuple but it will not return the names of the columns. The following is a simple example on how to execute a SQL query and retrieving the results.
 
 ```Python
