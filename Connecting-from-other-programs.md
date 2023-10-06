@@ -1,4 +1,4 @@
-Stat programs are great for doing statistics, not processing giant amounts of data. But, the benefit of connecting to the database from a Stats program is that you can use the connection to run data intensive operations IN THE DATABASE, and store your smaller query results in an object in the stats program. For example, instead of running a query in DBeaver, waiting for it to export to CSV, and then importing your .csv to R every time you want to re-run your analysis, and then doing that again if the query changes, you can just run the SQL file or command from a stats program and pull the results right into your data frame or whatever it is you are using. Make your life easier! 
+Stat programs are great for doing statistics, not processing giant amounts of data. But, the benefit of connecting to the database from a Stats program is that you can use the connection to run data intensive operations IN THE DATABASE, and store your smaller query results in an object in the stats program. For example, instead of running a query in DBeaver, waiting for it to export to CSV, and then importing your .csv to R every time you want to re-run your analysis, and then doing that again if the query changes, you can just run the SQL file or command from a stats program and pull the results right into your data frame or whatever it is you are using. Make your life easier!
 
 # SAS
 
@@ -17,7 +17,7 @@ Under security tab, change Encryption Method to `1-SSL` and uncheck `Validate Se
 Then, from SAS, use the following code:
 
 ```
-libname src greenplm dsn=GreenplumSAS user=tacc_username password=tacc_password schema=table_name; 
+libname src greenplm dsn=GreenplumSAS user=tacc_username password=tacc_password schema=table_name;
 ```
 Be sure to replace the `tacc_username` and `tacc_password` with your actual TACC credentials.
 
@@ -45,7 +45,7 @@ tac <- dbConnect(RPostgres::Postgres(),
                  user = "your_username", #CHANGE THIS TO YOUR USERNAME
                  password = rstudioapi::askForPassword("Password"),
                  host = "greenplum01.corral.tacc.utexas.edu")
-				 
+
 ```
 
 ## USING [KEYRING](https://cran.r-project.org/web/packages/keyring/index.html) (saves password to OS)
@@ -62,7 +62,7 @@ if (!require("pacman")) install.packages("pacman")
 pacman::p_load(RPostgres, DBI, keyring)
 
 #save password with Keyring
-key_set_with_value(service = "Greenplum", 
+key_set_with_value(service = "Greenplum",
                    username = "your_username", #replace with your username
                    password = "your_supersecure_password") #replace with your password
 
@@ -103,11 +103,11 @@ You CAN connect to TACC through `odbc`, although it is not recommended, as writi
 
 # Python
 
-Just like in R, there are several modules/packages thats allows us to connect to databases such as [pyodbc](https://github.com/mkleehammer/pyodbc) and [Psycopg](https://www.psycopg.org/docs/) with ```pyodbc``` having similar functionality to ```odbc```. Before explaining how to connect to databases, we need to first discuss how to set up the Python environment with the appropriate packages using [Anaconda](https://www.anaconda.com/). 
+Just like in R, there are several modules/packages thats allows us to connect to databases such as [pyodbc](https://github.com/mkleehammer/pyodbc) and [Psycopg](https://www.psycopg.org/docs/) with ```pyodbc``` having similar functionality to ```odbc```. Before explaining how to connect to databases, we need to first discuss how to set up the Python environment with the appropriate packages using [Anaconda](https://www.anaconda.com/).
 
 ## Anaconda
 
-If you are not familiar with Anaconda, Anaconda is a package manager typically used for any sort of data science and data analysis task for ```Python``` and some other languages such as ```R```. Anaconda is already installed in all of the terminal servers, so the only thing we need to do is create our own environment with the packages we will be using. 
+If you are not familiar with Anaconda, Anaconda is a package manager typically used for any sort of data science and data analysis task for ```Python``` and some other languages such as ```R```. Anaconda is already installed in all of the terminal servers, so the only thing we need to do is create our own environment with the packages we will be using.
 
 ### Environments
 
@@ -116,6 +116,8 @@ While Anaconda already comes installed with a base environment, this environment
 ```
 conda create --name ENV_NAME
 ```
+
+Note that if you get an error that says "conda is not recognized as an internal or external command" then that means you need to add some folders to your user's PATH environment variables -- see [this section]
 
 Once we run this command, we create an environment using the default environment configuration set up by Anaconda. This means that the environment will install the Python version that was included with Anaconda along with multiple data analysis packages such as ```numpy```, ```pandas```, and ```jupyter```. This environment is also stored locally into your user profile in the connected terminal server, meaning that no other user should have access to your environment and you will not have access to this environment if you log in to a different terminal. If we want to install a specific version of Python or a specific package at the time of creating the conda environment we can modify the previous command as follows
 
@@ -173,7 +175,7 @@ port = 5432
 database = 'uthealth'
 
 # Set up password (only need to do it once)
-keyring.set_password(system, username, 'PASSWORD') 
+keyring.set_password(system, username, 'PASSWORD')
 
 # Connect to database
 connection = psycopg2.connect(database=database,
@@ -204,7 +206,7 @@ with connection.cursor() as cursor:
         cursor.execute(query)
 
         # Can also use fetchone() if we want to get one row
-        result = cursor.fetchall() 
+        result = cursor.fetchall()
     except Exception as e:
         print(e)
     finally:
@@ -224,3 +226,18 @@ query = 'select * from schema.my_table;'
 
 result_df = pd.read_sql(query, con=connection)
 ```
+
+## Adding python/conda to PATH environment variables
+* Start button
+* search for "environment"
+* 'Edit environment variables for your account'
+  * can't edit system environment variables w/o sysadmin permissions
+
+highlight Path then 'Edit', 'New,' and add in these two paths on separate lines:
+  ```
+  C:\ProgramData\Anaconda3
+  C:\ProgramData\Anaconda3\Scripts
+  ```
+_Note that python.exe is in `C:\ProgramData\Anaconda3` and conda.exe is in `C:\ProgramData\Anaconda3\Scripts`. If for some reason your Anaconda install isn't in the default folders then you need to go hunt down what folders those executables ended up in._
+
+OK your way out of both windows. Try running commands through command prompt again - it should work this time!
