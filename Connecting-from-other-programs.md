@@ -125,6 +125,8 @@ There are a million ways to do this in Python, but here's one that works:
   * Run command `conda activate your_env_name`
   * You'll know it worked if you see something that looks like this:
 
+![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/107161818/1d10c23b-ee79-41c3-bd12-c69c35160b6e)
+
 ### Installing Packages
 
 After creating our environment, we can view all of the packages installed in the environment using the command
