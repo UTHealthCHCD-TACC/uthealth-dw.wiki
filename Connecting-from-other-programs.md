@@ -103,33 +103,27 @@ You CAN connect to TACC through `odbc`, although it is not recommended, as writi
 
 # Python
 
-Just like in R, there are several modules/packages thats allows us to connect to databases such as [pyodbc](https://github.com/mkleehammer/pyodbc) and [Psycopg](https://www.psycopg.org/docs/) with ```pyodbc``` having similar functionality to ```odbc```. Before explaining how to connect to databases, we need to first discuss how to set up the Python environment with the appropriate packages using [Anaconda](https://www.anaconda.com/).
+There are a million ways to do this in Python, but here's one that works:
 
-## Anaconda
-
-If you are not familiar with Anaconda, Anaconda is a package manager typically used for any sort of data science and data analysis task for ```Python``` and some other languages such as ```R```. Anaconda is already installed in all of the terminal servers, so the only thing we need to do is create our own environment with the packages we will be using.
-
-### Environments
-
-While Anaconda already comes installed with a base environment, this environment is shared with all other users which can cause dependency issues if we try modifying this environment. Anaconda does allow users to create their own Python environment by going into the command line and running the following command
-
-```
-conda create --name ENV_NAME
-```
-
-Note that if you get an error that says "conda is not recognized as an internal or external command" then that means you need to add some folders to your user's PATH environment variables -- see [this section](https://github.com/UTHealthCHCD-TACC/uthealth-dw/wiki/Connecting-from-other-programs#adding-pythonconda-to-path-environment-variables)
-
-Once we run this command, we create an environment using the default environment configuration set up by Anaconda. This means that the environment will install the Python version that was included with Anaconda along with multiple data analysis packages such as ```numpy```, ```pandas```, and ```jupyter```. This environment is also stored locally into your user profile in the connected terminal server, meaning that no other user should have access to your environment and you will not have access to this environment if you log in to a different terminal. If we want to install a specific version of Python or a specific package at the time of creating the conda environment we can modify the previous command as follows
-
-```
-conda create --name ENV_NAME python=3.... PACAKGE_NAME=VERSION_NUMBER
-```
-
-After we finish creating an environment, we can switch from the base environment to the our environment by entering the following command.
-
-```
-conda activate ENV_NAME
-```
+* Set up your conda environment
+  * Make a copy of this .yml file and make sure you where you put it
+      * This .yml file initializes your conda environment with the packages it needs so you don't have to install each one individually
+      * Change two instances of `xz_env` to an environment name of your choosing
+        * at the top where it says `name: xz_env`
+        * at the bottom where it says `prefix: C:\Users\xzhang3\.conda\envs\xz_env`
+      * Change the name of the file to match your environment name
+      * Save the file
+  * From start menu, search for `Anaconda Prompt` and open it
+    * Run the command:
+    ```
+    conda env create --file C:\your\file\location\xz_env.yml
+    ```
+    (Make sure you change the file location to the .yml file you just edited)
+  * Wait patiently while your packages get installed
+  * Sometime in the middle it'll ask for admin access for python.exe - just hit 'NO' (you'll need to hit enter for it to continue after this)
+  * Once everything's done installing, you'll be asked to activate environment
+  * Run command `conda activate your_env_name`
+  * You'll know it worked if you see something that looks like this:
 
 ### Installing Packages
 
@@ -139,13 +133,13 @@ After creating our environment, we can view all of the packages installed in the
 conda list
 ```
 
-If you need to install any other packages after creating your environment, ideally you would use ```conda``` to install it. For example, if we needed to install ```psycopg2```, we can search if its available through conda by running
+If you need to install any other packages after creating your environment, use `conda` to install it. First, search for it by by running
 
 ```
 conda search psycopg2
 ```
 
-And if it returns a list of the different versions available, then we install it by running
+If it returns a list of different versions, install using:
 
 ```
 conda install psycopg2[=VERSION]
@@ -157,7 +151,15 @@ Where we can specify the version we want install by adding the parameter in brac
 pip install psycopg2
 ```
 
-Ideally, you should use ```conda``` to install any packages as it can better track the correct dependencies for packages installed using it. Also, we can search packages available through ```conda``` [here](https://anaconda.org/anaconda/repo) and for ```pip``` [here](https://pypi.org/project/pip-search/).
+Ideally, you should use ```conda``` to install any packages as it can better track dependencies.
+
+### Resources:
+* [Anaconda](https://www.anaconda.com/)
+* [Search for Anaconda packages](https://anaconda.org/anaconda/repo)
+* [Search for PIP packages](https://pypi.org/project/pip-search/)
+* [Docs for pyodbc](https://github.com/mkleehammer/pyodbc)
+* [Docs for Psycopg](https://www.psycopg.org/docs/)
+
 
 ## USING [PSYCOPG](https://www.psycopg.org/docs/)
 
@@ -226,20 +228,3 @@ query = 'select * from schema.my_table;'
 
 result_df = pd.read_sql(query, con=connection)
 ```
-
-## Adding python/conda to PATH environment variables
-* Start button
-* search for "environment"
-* 'Edit environment variables for your account'
-  * can't edit system environment variables w/o sysadmin permissions
-
-highlight Path then 'Edit', 'New,' and add in these two paths on separate lines:
-  ```
-  C:\ProgramData\Anaconda3
-  C:\ProgramData\Anaconda3\Scripts
-  ```
-_Note that python.exe is in `C:\ProgramData\Anaconda3` and conda.exe is in `C:\ProgramData\Anaconda3\Scripts`. If for some reason your Anaconda install isn't in the default folders then you need to go hunt down what folders those executables ended up in._
-
-![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/107161818/df841762-385f-4ae3-9906-146139520e7f)
-
-OK your way out of both windows. Try running commands through command prompt again - it should work this time!
