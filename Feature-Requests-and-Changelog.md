@@ -18,6 +18,29 @@
 
 # Changelog
 
+## 10/09/2023 DW Medicare Claims tables refreshed
+**Relevance: Medicare**
+
+* Claims tables:
+  * Charged/allowed/paid columns have been changed to better reflect the true values of these columns (see column mapping on CDEXTRA for details)
+  * referring provider, billing provider, attending provider, and operating provider have been filled in (previously were null in many cases)
+  * Introduced new columns `copay`, `coinsurance`, `deductible`, and `oop` to claim_header (to reflect the fact that a substantial portion of the Medicare data ONLY provides payment information on the claim-level, not the line-level)
+  * The service date, year, and fiscal year now are derived from the `clm_from_dt` column (previously were derived from the `clm_thru_dt` column)
+  * Dates for procedure codes now use the `prcdr_dt*` column instead of the `clm_from_dt` column (this will more precisely indicate when a procedure was performed)
+  * `claim_id_src` and `member_id_src` have been loaded into to all tables for easier troubleshooting
+* Pharmacy table:
+  * Bug in code to generate uth_rx_claim_id was fixed; Medicare Texas pharmacy claims table was previously missing claims due to bug
+  * Payment column calculations also minorly changed - see column map for details
+  * `oop` column added; `ptnt_pay_amt` has been mapped to `oop`
+  * Quantity was previously an integer - it has now been converted into numeric(13,3) format to accommodate Medicare's quantity column (which can have decimal values)
+* An edited, condensed version of the Medicare provider specialty table is now available in reference_tables.medicare_provider_specialty_codes. Original table available [[here](https://resdac.org/sites/datadocumentation.resdac.org/files/Claim%20or%20Revenue%20Center%20Rendering%20Physician%20Specialty%20Code%20Table%20FFS.txt)] Note that the provider specialty codes for bcarrier tables are a subset of this table.
+* Note also that NO ADDITIONAL NEW RAW DATA has been added - Medicare data continues to still be recent up until 2020 (2019 for pde_file) - the focus of this update was to correct errors in the original loading scripts.
+
+## 10/05/2023 Truven raw data refreshed for 2022 Q1-Q4
+**Relevance: Truven**
+
+Truven raw data has been refreshed for 2022 Q1-Q4, and rowcounts have been verified.
+
 ## 09/20/2023
 **Relevance: Medicaid**
 
