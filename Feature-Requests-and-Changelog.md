@@ -57,7 +57,7 @@ Substantive changes:
   * About 25% of records are for people who are in enrollment table, but are not listed for that year-month (The remaining 75% are for people who do not appear on enrollment tables at all)
   * These records represent < 1% of all rows
 
-## 08/03/2023
+## 08/03/2023 Truven DW updated for Q3 2022
 **Relevance: Truven**
 
 Truven data in data_warehouse is current up to Q3 2022
@@ -70,7 +70,7 @@ Substantive changes:
   * Priority is higher position number > proc code from `S` table preferred over `F` table
   * Should not realistically affect results, I just had to implement some kind of rule to support adding `table_id_src` to the table
 
-## 08/01/2023
+## 08/01/2023 Medicaid raw data updated for FY22
 **Relevance: Medicaid**
 * Medicaid raw data has been updated for FY2022 and rowcounts have been verified
 
