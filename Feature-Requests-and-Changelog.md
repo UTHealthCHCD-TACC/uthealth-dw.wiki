@@ -18,6 +18,21 @@
 
 # Changelog
 
+## 10/18/2023 DW Truven Q4 2022 data loaded
+**Relevance: Truven**
+
+Truven 2022 Q1-Q4 data has been loaded into data warehouse.
+
+One substantive change:
+* diag_position in claim_diag table has been changed from an integer to varchar(2)
+   * This is in preparation for adding IQVIA into the data warehouse
+   * Coding:
+      * `P` = Primary/principal diagnosis
+      * `A` = Admitting diagnosis (Truven does not have admitting dx)
+      * `D` = Discharge diagnosis (Truven does not have discharge dx)
+      * Otherwise numbered as positions previously were
+   * Please note that 's' tables have a primary diagnosis column whereas 'o' tables do not
+
 ## 10/09/2023 DW Medicare Claims tables refreshed
 **Relevance: Medicare**
 
