@@ -37,9 +37,6 @@
 
 Column mapping has been updated to reflect these changes
 
-Column mapping has been updated to reflect these changes
-
-
 ## 10/18/2023 DW Truven Q4 2022 data loaded
 **Relevance: Truven**
 
