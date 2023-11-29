@@ -32,8 +32,10 @@
 * Claim_detail:
   * Added line_status **(new column)**
     * same as claim_status but on line-level
-    * clm tables:
-    * enc tables:
+    * clm tables: dtl_stat_cd
+    * enc tables: enc_stat_cd
+
+Column mapping has been updated to reflect these changes
 
 Column mapping has been updated to reflect these changes
 
