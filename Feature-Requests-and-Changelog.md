@@ -8,15 +8,35 @@
 
 | Date Requested | Feature   | Status | Comment |
 | -------- | ------------- | ------- | ------- |
-| 2/16/23  | Add claim_status to claim_detail and claim_header | Pending | |
 | 2/16/23  | Add inpatient/outpatient indicator to claims tables  |  Pending | Inpatient can have >1 definition, so need to figure out logic |
 | 2/22/23  | Add county in enrollment tables | Pending |    |
 | 2/22/23  | Add age_group in enrollment tables | Pending | *only possible if there is a standard for age groups - need consults  |
 | 06/23/23 | Add table_id_src to claim_diag | Added
 | 06/23/23 | Smush 3 bill type columns into 1 column | Added
 | 09/20/23 | Add claim_status to pharmacy_claims for Medicaid | Added
+| 2/16/23  | Add claim_status to claim_detail and claim_header | Added | 11/29/23 |
 
 # Changelog
+
+## 11/29/2023 Claim_type modified; Claim_status, Line_status added
+
+**Relevance: All data sources, but only Medicaid currently has populated data**
+
+* Claim_header:
+  * Claim_type - previously only had 'P' (Professional) and 'F' (Facility) designations
+    * Now includes 'D' for Medicaid dental claims (see column mapping for details)
+  * Added Claim_status **(new column)**
+    * Can use this column to identify claims based on paid/denied/etc. status
+    * clm tables: clm_cur_stat_cd
+    * enc tables: enc_stat_cd
+* Claim_detail:
+  * Added line_status **(new column)**
+    * same as claim_status but on line-level
+    * clm tables:
+    * enc tables:
+
+Column mapping has been updated to reflect these changes
+
 
 ## 10/18/2023 DW Truven Q4 2022 data loaded
 **Relevance: Truven**
