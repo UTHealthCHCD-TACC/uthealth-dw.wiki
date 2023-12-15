@@ -8,15 +8,36 @@
 
 | Date Requested | Feature   | Status | Comment |
 | -------- | ------------- | ------- | ------- |
-| 2/16/23  | Add inpatient/outpatient indicator to claims tables  |  Pending | Inpatient can have >1 definition, so need to figure out logic |
-| 2/22/23  | Add county in enrollment tables | Pending |    |
-| 2/22/23  | Add age_group in enrollment tables | Pending | *only possible if there is a standard for age groups - need consults  |
 | 06/23/23 | Add table_id_src to claim_diag | Added
 | 06/23/23 | Smush 3 bill type columns into 1 column | Added
 | 09/20/23 | Add claim_status to pharmacy_claims for Medicaid | Added
 | 2/16/23  | Add claim_status to claim_detail and claim_header | Added | 11/29/23 |
+| 2/16/23  | Add inpatient/outpatient indicator to claims tables  |  Tabled | Definition of inpatient varies |
+| 2/22/23  | Add county in enrollment tables | Tabled | Zip and county do not map 1-1   |
+| 2/22/23  | Add age_group in enrollment tables | Tabled | No standard grouping across projects  |
 
 # Changelog
+
+## 12/15/2023 Medicare raw data refreshed for 2021
+**Relevance: Medicare**
+
+Medicare raw data has been refreshed for 2021 (both Medicare Texas and Medicare National Sample), and rowcounts have been verified.
+
+Additionally, 4 new tables were added:
+* mbsf_cc_summary | [Resdac documentation](https://resdac.org/cms-data/files/mbsf-27-cc)
+* mbsf_chronic_summary | [Resdac documentation](https://resdac.org/cms-data/files/mbsf-30-cc)
+* mbsf_oth_cc_summary | [Resdac documentation](https://resdac.org/cms-data/files/mbsf-other-conditions)
+* mbsf_costuse | [Resdac documentation](https://resdac.org/cms-data/files/mbsf-cost-and-use)
+
+Summary of the 3 chronic condition tables:
+
+|  | mbsf_cc_summary   | mbsf_chronic_summary | mbsf_oth_cc_summary |
+| -------- | ------------- | ------- | ------- |
+| Number of conditions | 27 | 30 | 35
+| Example of conditions | Anemia<br> Cancer (various)<br> Heart Failure<br> Stroke | 27 conditions in cc +<br> Urological Cancers<br> Parkinson's<br> Pneumonia | ADHD<br> Drug use<br> Migraine<br> Schizophrenia
+| Format | First occurrence date<br> Mid year indicator<br> End of year indicator | First occurrence date<br> End of year indicator | First occurrence date<br>End of year indicator
+
+More information: https://www2.ccwdata.org/web/guest/condition-categories-chronic
 
 ## 11/29/2023 Claim_type modified; Claim_status, Line_status added
 
