@@ -18,6 +18,11 @@
 
 # Changelog
 
+## 12/19/2023 Medicare data loaded into Data Warehouse
+**Relevance: Medicare**
+
+Medicare data for 2020 and 2021 have been loaded into Data Warehouse
+
 ## 12/15/2023 Medicare raw data refreshed for 2021
 **Relevance: Medicare**
 
