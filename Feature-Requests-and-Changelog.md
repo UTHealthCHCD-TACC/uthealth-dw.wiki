@@ -8,6 +8,7 @@
 
 | Date Requested | Feature   | Status | Comment |
 | -------- | ------------- | ------- | ------- |
+| 01/24/24 | Change mapping of allowed amount for Medicaid RX | Added | 01/25/24
 | 06/23/23 | Add table_id_src to claim_diag | Added
 | 06/23/23 | Smush 3 bill type columns into 1 column | Added
 | 09/20/23 | Add claim_status to pharmacy_claims for Medicaid | Added
@@ -17,6 +18,17 @@
 | 2/22/23  | Add age_group in enrollment tables | Tabled | No standard grouping across projects  |
 
 # Changelog
+
+## 01/25/24 DW Pharmacy - Medicaid mapping altered slightly
+
+Change:
+
+| Column Name | Previous Mapping | New mapping |
+|-------------|------------------|-------------|
+| total_charge_amount | gross_amt_due | NULL |
+| total_allowed_amount | NULL | gross_amt_due |
+
+Rationale: This resolves a disparity between RX costs between 5 Agency and Health of Texas projects (see e-mails Jan 24th 2024, referencing leadership e-mail 11-13-19)
 
 ## 12/19/2023 Medicare data loaded into Data Warehouse
 **Relevance: Medicare**
