@@ -28,7 +28,7 @@ Change:
 | total_charge_amount | gross_amt_due | NULL |
 | total_allowed_amount | NULL | gross_amt_due |
 
-Rationale: This resolves a disparity between RX costs between 5 Agency and Health of Texas projects (see e-mails Jan 24th 2024, referencing leadership e-mail 11-13-19)
+Rationale: This resolves a disparity in RX costs between 5 Agency and Health of Texas projects (see e-mails Jan 24th 2024, referencing leadership e-mail 11-13-19)
 
 ## 12/19/2023 Medicare data loaded into Data Warehouse
 **Relevance: Medicare**
