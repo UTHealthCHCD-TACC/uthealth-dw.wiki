@@ -19,6 +19,12 @@
 
 # Changelog
 
+## 02/01/24 DW Claim Detail - Medicaid - Bug fix
+
+There was an issue causing the bill and drg_code columns on the claim_detail table to be null for Medicaid encounters (CLM and HTW tables were not affected). This issue was due to a lack of compatibility between the Medicaid loading code and the 6/28/23 change combining the 3 bill type columns into 1 single column; the change would have affected live Data Warehouse tables as of the 09/20/23 update, when Medicaid was refreshed.
+
+This issue has been fixed - bill and DRG columns are now populating correctly.
+
 ## 01/25/24 DW Pharmacy - Medicaid mapping altered slightly
 
 Change:
