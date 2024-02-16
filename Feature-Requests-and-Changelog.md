@@ -19,6 +19,23 @@
 
 # Changelog
 
+## 02/16/24 Medicare Provider Specialty Codes - NUCC Taxonomy Crosswalks Added
+
+Two new reference tables were added to the `reference_tables` schema:
+
+```
+reference_tables.medicare_provider_specialty_code_crosswalk
+reference_tables.medicare_provider_specialty_code_crosswalk_1t1
+```
+
+The first table is a cleaned up import of Medicare's crosswalk with annotations removed
+
+Source: https://data.cms.gov/provider-characteristics/medicare-provider-supplier-enrollment/medicare-provider-and-supplier-taxonomy-crosswalk
+
+The second table (ending in _1t1) is a one-to-one table that maps the provider specialty code to the most general NUCC taxonomy code. The most general code is defined as the first taxonomy code mapped to a given Medicare provider specialty code on the Medicare crosswalk - Medicare orders their crosswalk such that the general code is listed first, followed by more specific codes.
+
+Medicare updates their table semi-annually. For our purposes, annual updates should be sufficient.
+
 ## 02/01/24 DW Claim Detail - Medicaid - Bug fix
 
 There was an issue causing the bill and drg_code columns on the claim_detail table to be null for Medicaid encounters (CLM and HTW tables were not affected). This issue was due to a lack of compatibility between the Medicaid loading code and the 6/28/23 change combining the 3 bill type columns into 1 single column; the change would have affected live Data Warehouse tables as of the 09/20/23 update, when Medicaid was refreshed.
