@@ -19,6 +19,28 @@
 
 # Changelog
 
+## 03/14/24 Provider_type split into provider_taxonomy and provider_specialty + bug fix
+
+On both claim_header and claim_detail tables, the column `provider_type` has been split into `provider_taxonomy` and `provider_specialty`
+
+`provider_taxonomy` : contains [NUCC taxonomy codes](https://taxonomy.nucc.org/) exclusively
+`provider_specialty` : contains either text descriptions or provider specialty codes that are specific to the data source
+
+Here's the breakdown of how provider specialties are designated for each data source in data warehouse as well as the rate at which they are populated:
+
+| data_source | format | claim_header population % | claim_detail population % | reference_table |
+| --- | --- | --- | --- | --- |
+| mdcd | NUCC taxonomy codes | 99.7% | 36.4% | reference_tables.<br>medicare_provider_specialty_code_crosswalk  |
+| mcpp | NUCC taxonomy codes | 100% | 34.0% | reference_tables.<br>medicare_provider_specialty_code_crosswalk  |
+| mhtw | NUCC taxonomy codes | 99.6% | 27.6% | reference_tables.<br>medicare_provider_specialty_code_crosswalk  |
+| mcrn | Medicare provider specialty codes (2-3 digits alphanumeric) | [NULL] | 51.4% | reference_tables.<br>medicare_provider_specialty_code_crosswalk |
+| mcrt | Medicare provider specialty codes (2-3 digits alphanumeric) | [NULL] | 50.0% | reference_tables.<br>medicare_provider_specialty_code_crosswalk  |
+| truc | Truven provider specialty codes (1-3 digits numeric) | 11.1% | 96.8% | reference_tables.<br>truven_prov_specialty_cds |
+| trum | Truven provider specialty codes (1-3 digits numeric) | 13.6% | 97.0% | reference_tables.<br>truven_prov_specialty_cds |
+| iqva | Abbreviated description | ? | ? | [pending] |
+
+In the course of implementing this change, a bug that affected both the Truven partitions of claim_header was discovered. Previously, the numeric provider_type had a trailing `.0` (example: `380` (Oncology) would be formatted as `380.0`). This has now been corrected.
+
 ## 02/16/24 Medicare Provider Specialty Codes - NUCC Taxonomy Crosswalks Added
 
 Two new reference tables were added to the `reference_tables` schema:
