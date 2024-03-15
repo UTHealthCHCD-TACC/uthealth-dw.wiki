@@ -23,7 +23,7 @@
 
 On both claim_header and claim_detail tables, the column `provider_type` has been split into `provider_taxonomy` and `provider_specialty`
 
-`provider_taxonomy` : contains [NUCC taxonomy codes](https://taxonomy.nucc.org/) exclusively
+`provider_taxonomy` : contains [NUCC taxonomy codes](https://taxonomy.nucc.org/) exclusively <br>
 `provider_specialty` : contains either text descriptions or provider specialty codes that are specific to the data source
 
 Here's the breakdown of how provider specialties are designated for each data source in data warehouse as well as the rate at which they are populated:
