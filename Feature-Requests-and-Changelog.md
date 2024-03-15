@@ -20,6 +20,7 @@
 # Changelog
 
 ## 03/14/24 Provider_type split into provider_taxonomy and provider_specialty + bug fix
+**Relevance: All Data Sources**
 
 On both claim_header and claim_detail tables, the column `provider_type` has been split into `provider_taxonomy` and `provider_specialty`
 
