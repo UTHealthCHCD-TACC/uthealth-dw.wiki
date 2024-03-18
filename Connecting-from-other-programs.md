@@ -239,3 +239,60 @@ query = 'select * from schema.my_table;'
 
 result_df = pd.read_sql(query, con=connection)
 ```
+# psql
+
+Unfortunately, he interplay between our servers and DBeaver makes an environment where any query that takes > 1/2 hour ends up timing out (yes we have tried to fix this using DBeaver settings - no, nothing that anyone's tried so far has worked. You're welcome to try). To make matters worse, DBeaver will automatically _restart_ queries that it thinks has timed out, making long queries take an infinitely long time.
+
+To get around this, we can use **psql**!
+
+psql works through the command line. To get started, open cmd
+
+Method 1: Search windows -> "cmd" -> hit enter<br>
+Method 2: Windows key + R (Run) -> "cmd" -> hit enter
+
+From there, you can connect to UTHEALTH on Greenplum
+
+```sql
+--connect to uthealth db via psql
+psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U username -W
+
+```
+Replace 'username' with your username. After hitting enter, you'll be prompted for your password. Once a connection is made successfully, you can type in sql queries normally. Congratulations!
+
+...but generally this isn't very useful. Instead, you'll probably want to run a SQL script:
+
+```sql
+
+--declare directory for scripts
+/cd C:\your\sql
+
+--show what current directory is
+/!
+
+--execute a script stored locally (only works after establishing connection)
+/i C:\your\sql\file.sql
+
+--connect and run a script as a single line (most useful)
+psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U username -W -f "C:\your\sql\file.sql"
+
+```
+Much better! But the next problem is, how do we know that our queries are going through? How long is everything taking? This is where you'll want to add timestamps into your sql code:
+
+```sql
+--timestamp a thing
+select 'Script started at: ' || current_timestamp as message;
+
+[your sql code goes here]
+
+select 'Task 1 completed; moving on to task 2 at: ' || current_timestamp as message;
+
+[more sql code goes here]
+
+select 'Vacuum analyze started at: ' || current_timestamp as message;
+vacuum analyze my_schema.my_table;
+
+select 'Script completed at at: ' || current_timestamp as message;
+```
+Xiaorui has tried multiple methods of timestamping; this is the best (and only) method that's compatible with our version of postgresql/Greenplum.
+
+Last point to note is that even using psql, you'll still run into time-out issues. That's because it's our servers that's causing the time-out, not the connection. The good part is that you can more or less trust psql to run your code faithfully. The bad part is that any long query will require some babysitting - you'll have to manually restart the next code block after the long query is done running. Because of this, it's useful to keep a temp.sql file around that you can just copy/paste the next code block into.
