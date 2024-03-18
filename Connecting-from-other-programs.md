@@ -241,7 +241,7 @@ result_df = pd.read_sql(query, con=connection)
 ```
 # psql
 
-Unfortunately, he interplay between our servers and DBeaver makes an environment where any query that takes > 1/2 hour ends up timing out (yes we have tried to fix this using DBeaver settings - no, nothing that anyone's tried so far has worked. You're welcome to try). To make matters worse, DBeaver will automatically _restart_ queries that it thinks has timed out, making long queries take an infinitely long time.
+Unfortunately, the interplay between our servers and DBeaver makes an environment where any query that takes > 1/2 hour ends up timing out (yes we have tried to fix this using DBeaver settings - no, nothing that anyone's tried so far has worked. You're welcome to try). To make matters worse, DBeaver will automatically _restart_ queries that it thinks has timed out, making long queries take an infinitely long time.
 
 To get around this, we can use **psql**!
 
@@ -310,7 +310,9 @@ order by state, usename;
 
 ```
 
-Last point to note is that even using psql, you'll still run into time-out issues. That's because it's our servers that's causing the time-out, not the connection. The good part is that you can more or less trust psql to run your code faithfully. The bad part is that any long query will require some babysitting - you'll have to manually restart the next code block after the long query is done running. Because of this, it's useful to keep a temp.sql file around that you can just copy/paste the next code block into.
+Last point to note is that even using psql, you'll still run into time-out issues. That's because it's our servers that's causing the time-out, not the connection. The good part is that you can more or less trust psql to run your code faithfully. The bad part is that any script containing long queries will require some babysitting - you'll have to manually restart the next code block after the long query is done running. Because of this, it's useful to keep a temp.sql file around that you can just copy/paste the next code block into.
+
+Good luck!
 
 
 
