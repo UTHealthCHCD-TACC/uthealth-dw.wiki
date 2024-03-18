@@ -264,16 +264,16 @@ Replace 'username' with your username. After hitting enter, you'll be prompted f
 ```sql
 
 --declare directory for scripts
-/cd C:\your\sql
+/cd C:/your/sql
 
 --show what current directory is
 /!
 
 --execute a script stored locally (only works after establishing connection)
-/i C:\your\sql\file.sql
+/i C:/your/sql/file.sql
 
 --connect and run a script as a single line (most useful)
-psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U username -W -f "C:\your\sql\file.sql"
+psql -h greenplum01.corral.tacc.utexas.edu -d uthealth -U username -W -f "C:/your/sql/file.sql"
 
 ```
 Much better! But the next problem is, how do we know that our queries are going through? How long is everything taking? This is where you'll want to add timestamps into your sql code:
