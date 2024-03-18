@@ -295,7 +295,7 @@ select 'Script completed at at: ' || current_timestamp as message;
 ```
 Xiaorui has tried multiple methods of timestamping; this is the best (and only) method that's compatible with our version of postgresql/Greenplum.
 
-If you get everything right, you'll see something that looks like this:
+You'll know things are working if you see something that looks like this:
 ![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/107161818/4623508a-54fd-4dcb-b495-d5abd705c14e)
 
 Last point to note is that even using psql, you'll still run into time-out issues. That's because it's our servers that's causing the time-out, not the connection. The good part is that you can more or less trust psql to run your code faithfully. The bad part is that any long query will require some babysitting - you'll have to manually restart the next code block after the long query is done running. Because of this, it's useful to keep a temp.sql file around that you can just copy/paste the next code block into.
