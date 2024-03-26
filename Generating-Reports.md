@@ -1,6 +1,8 @@
 
 # Sharing Reports
 
+## In General
+
 When a report is ready to share, place it in the appropriate folder. **If you are moving a file to a completed folder, move other versions of the file to the archive.**
 
 If the report is going to be used for a dashboard:
@@ -11,6 +13,16 @@ If the report is going to be used for a dashboard:
 If the dashboard builder needs to access or copy the file for their own needs, they can do that from the folder location that's been shared with them. 
 
 **Do not rely on email for the transferring of data used to generate dashboards.** This can cause versioning problems where different people are looking for the data to check. 
+
+## For Five Agency Specifically
+
+When a report is ready for Madhuri to load in Tableau:
+- Place it in the `Completed` folder.
+   - Move any other files in `Completed` to the `Archive` folder
+- Email Madhuri that file is ready to be imported to Tableau. Include a screenshot of the path, for example: 
+![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/64114008/eb432436-d099-4068-b124-3d64208643f8)
+- CC Rachel Neave so that if she needs to reference the data, she knows what report corresponds to the dashboard
+
 
 # Code for Generating Reports
 
