@@ -1,4 +1,6 @@
-# Overview
+# Sharing Reports
+
+# Generating Reports
 
 # R
 ## Data manipulation
