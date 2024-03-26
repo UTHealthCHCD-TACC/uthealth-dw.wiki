@@ -1,4 +1,18 @@
-# Overview
+
+# Sharing Reports
+
+When a report is ready to share, place it in the appropriate folder. If you are using a folder hierarchy to keep track of different versions, such as completed/archive/drafts, this would be the completed folder. **If you are moving a file to a completed folder, move other versions of the file to the archive.**
+
+If the report is going to be used for a dashboard:
+- Email **the folder location** of the report to whoever is loading data into the dashboard
+   - You use `ctrl + k` keyboard shortcut to share links if that helps
+- CC anyone else who might need to know where that file is, such as a project manager 
+
+If the dashboard builder needs to access or copy the file for their own needs, they can do that from the folder location that's been shared with them. 
+
+**Do not rely on email for the transferring of data used to generate dashboards.** This can cause versioning problems where different people are looking for the data to check. 
+
+# Code for Generating Reports
 
 # R
 ## Data manipulation
