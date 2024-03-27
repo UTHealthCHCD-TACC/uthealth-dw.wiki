@@ -1,29 +1,23 @@
+# Storing and Sharing Reports
 
-# Sharing Reports
+## Storing Reports - All Projects
+- When a report is ready to be shared (i.e., first or new version is complete), place it in the appropriate project-specific folder.
+- **If this version is replacing a previous version in a `Completed` folder (_which is only supposed to contain the most recent version of a completed file_) please move any other version(s) of the file to the `Archive` folder.**
+- If your project doesn't have a designated place for reports and you are emailing reports, please initiate a discussion with the Team to determine an appropriate location to store reports.
 
-## In General
+## Sharing Reports - All Projects
+- _**Please do not send reports via email to people with access to the report's location.**_ Rather, **send the folder location** of the report to whoever needs to view the report, e.g., when a report is ready for loading data into a dashboard and/or for review.
+  - **TIP:** Sharing a screenshot of the file and folder is a quick way to indicate the path if you are viewing the path through a terminal.
+- Please CC other colleagues who might need access to the file, such as a project manager.
+- If the dashboard builder needs to access or copy the file, they can do that from the folder location that's been shared with them.
 
-When a report is ready to share, place it in the appropriate folder, which depends on your project. **If you are moving a file to a `Completed` type folder that is only supposed to contain the most recent version of a file, move other versions of the file to the archive.** If your project doesn't have a designated place for reports and you are emailing reports, discuss an appropriate location and structure to store reports. 
+_**Failure** to update project folders with the most current versions of completed data reports and/or relying on email to transfer new versions of complete reports to be used to update/generate dashboards **can increase the risk of versioning problems** due to confusion about where the most current version of the data resides._
 
-To share a report:
-
-- Email **the folder location** of the report to whoever needs to view the report. This may be for loading data into a dashboard or for review. 
-   - Sharing a screenshot of the file and folder is a quick way to indicate the path since you may be viewing the path through a terminal. 
-- CC anyone else who might need to know where that file is, such as a project manager 
-
-If the dashboard builder needs to access or copy the file for their own needs, they can do that from the folder location that's been shared with them. 
-
-**Do not rely on email for the transferring of data used to generate dashboards.** This can cause versioning problems where different people are looking for the data to check. 
-
-## For Five Agency Specifically
-
+## Storing and Sharing Reports - 5 Agencies
 When a report is ready for Madhuri to load in Tableau:
-
-- Place it in the `Completed` folder.
-   - Move any other files in `Completed` to the `Archive` folder
-- Email Madhuri that file is ready to be imported to Tableau. Include a screenshot of the path, for example: 
-![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/64114008/eb432436-d099-4068-b124-3d64208643f8)
-- CC Rachel Neave so that if she needs to reference the data, she knows what report corresponds to the dashboard
+- Place it in the `Completed` folder and move previous file versions in `Completed` to the `Archive` folder.
+- Send an email to Madhuri (CC Rachel Neave) that the report is ready to be imported to Tableau. **Include a screenshot of the path**, for example:
+![image](https://github.com/UTHealthCHCD-TACC/uthealth-dw/assets/64114008/8869344e-6c38-4f14-8b3e-9f8511c3d567)
 
 
 # Code for Generating Reports
