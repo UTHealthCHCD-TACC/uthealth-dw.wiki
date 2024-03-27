@@ -3,11 +3,12 @@
 
 ## In General
 
-When a report is ready to share, place it in the appropriate folder. **If you are moving a file to a completed folder, move other versions of the file to the archive.**
+When a report is ready to share, place it in the appropriate folder, which depends on your project. **If you are moving a file to a `Completed` type folder that is only supposed to contain the most recent version of a file, move other versions of the file to the archive.** If your project doesn't have a designated place for reports and you are emailing reports, discuss an appropriate location and structure to store reports. 
 
-If the report is going to be used for a dashboard:
-- Email **the folder location** of the report to whoever is loading data into the dashboard
-   - Sharing a screenshot of the file and folder is a quick way to indicate the path, since you may be viewing the path through a terminal. 
+To share a report:
+
+- Email **the folder location** of the report to whoever needs to view the report. This may be for loading data into a dashboard or for review. 
+   - Sharing a screenshot of the file and folder is a quick way to indicate the path since you may be viewing the path through a terminal. 
 - CC anyone else who might need to know where that file is, such as a project manager 
 
 If the dashboard builder needs to access or copy the file for their own needs, they can do that from the folder location that's been shared with them. 
@@ -17,6 +18,7 @@ If the dashboard builder needs to access or copy the file for their own needs, t
 ## For Five Agency Specifically
 
 When a report is ready for Madhuri to load in Tableau:
+
 - Place it in the `Completed` folder.
    - Move any other files in `Completed` to the `Archive` folder
 - Email Madhuri that file is ready to be imported to Tableau. Include a screenshot of the path, for example: 
