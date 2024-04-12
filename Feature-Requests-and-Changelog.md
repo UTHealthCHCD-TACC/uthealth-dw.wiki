@@ -8,16 +8,37 @@
 
 | Date Requested | Feature   | Status | Comment |
 | -------- | ------------- | ------- | ------- |
-| 01/24/24 | Change mapping of allowed amount for Medicaid RX | Added | 01/25/24
 | 06/23/23 | Add table_id_src to claim_diag | Added
 | 06/23/23 | Smush 3 bill type columns into 1 column | Added
 | 09/20/23 | Add claim_status to pharmacy_claims for Medicaid | Added
 | 2/16/23  | Add claim_status to claim_detail and claim_header | Added | 11/29/23 |
+| 01/24/24 | Change mapping of allowed amount for Medicaid RX | Added | 01/25/24
+| 4/8/24  | Remove non-alphanumeric characters from diag_cd in claim_diag | Implemented | Implemented 4/11/24; Formal code change pending |
 | 2/16/23  | Add inpatient/outpatient indicator to claims tables  |  Tabled | Definition of inpatient varies |
 | 2/22/23  | Add county in enrollment tables | Tabled | Zip and county do not map 1-1   |
 | 2/22/23  | Add age_group in enrollment tables | Tabled | No standard grouping across projects  |
 
 # Changelog
+
+## 04/11/24 Diagnosis Code clean-up in data_warehouse.claim_diag
+**Relevance: Medicaid, Medicare**
+
+Some diagnosis codes in the claim_diag table have retained punctuation. Rates of retained punctuation are as follows:
+
+| Data Source | Rowcount   | Non-alphanumeric Rows | Percent |
+| -------- | ------------- | ------- | ------- |
+| mdcd | 2459589127 | 2467458 | 0.10032%
+| mhtw | 18985102 | 2039 | 0.01074%
+| mcpp | 28492398 | 21206 | 0.07443%
+| mcrn | 1396571843 | 12 | 0.00000086%
+| mcrt | 1954810940 | 2 | 0.00000010%
+| trum | 1645904212 | 0 | 0%
+| truc | 1645904212 | 0 | 0%
+
+Affected rows have now been fixed using<br>
+`regexp_replace(diag_cd, '[^a-zA-Z0-9]', '', 'g')`
+
+A full fix will be implemented at the next data refresh for each data source.
 
 ## 03/14/24 Provider_type split into provider_taxonomy and provider_specialty + bug fix
 **Relevance: All Data Sources**
