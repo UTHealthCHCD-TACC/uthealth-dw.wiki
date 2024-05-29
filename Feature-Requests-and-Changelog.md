@@ -20,7 +20,7 @@
 
 # Changelog
 
-## 05/29/24 New billing_provider_type column added to claim_header + provider_specialty column populated for Medicaid
+## 05/29/24 New billing_provider_type column added + provider_specialty column is now populated for Medicaid
 **Relevance: Medicaid**
 
 A new column, `billing_provider_type` has been added to the claim_header table. Currently, this column is only
