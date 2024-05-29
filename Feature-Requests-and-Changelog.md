@@ -20,6 +20,15 @@
 
 # Changelog
 
+## 05/29/24 New billing_provider_type column added 
+**Relevance: Medicaid**
+
+A new column, `billing_provider_type` has been added to the claim_header table. Currently, this column is only
+populated for Medicaid. `billing_provider_type` is populated with `bill_prov_ty_cd` and `bill_prov_typ_cd` from the Medicaid `clm_header` and `enc_header` tables, respectively. 
+
+Additionally, the `provider_specialty` column is now populated for Medicaid. `provider_specialty` is populated with `bill_prov_sp_cd` and `bill_prov_spc_cd` from the Medicaid `clm_header` and `enc_header` tables, respectively.
+
+
 ## 04/11/24 Diagnosis Code clean-up in data_warehouse.claim_diag
 **Relevance: Medicaid, Medicare**
 
