@@ -20,6 +20,12 @@
 
 # Changelog
 
+## 11/07/24
+Medicare National and Medicare Texas data for 2022 and 2023 have been loaded into Data Warehouse
+
+## 11/06/24
+Medicare National and Medicare Texas raw data have been updated for 2022/2023 (pde files updated for 2021/2022)
+
 ## 05/29/24 New billing_provider_type column added + provider_specialty column is now populated for Medicaid
 **Relevance: Medicaid**
 
