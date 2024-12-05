@@ -28,7 +28,7 @@ Additionally, Medicare National and Medicare Texas data for 2022 and 2023 have b
 
 3 new columns have been added to the claim_detail table: `ndc`, `ndc_qty`, and `ndc_unit`. Rationale: there are ndc codes in the claims files that were previously left out of the data warehouse entirely. These columns are only populated for Medicare Texas/National - all other data sources are null.
 
-Note that ndc/ndc_unit even within Medicare are both sparely populated (~4-5%). ncd_unit is fully populated, but is predominantly 0 for the rows where ndc is null.
+Note that ndc/ndc_unit even within Medicare are both sparely populated (~4-5%). ncd_qty is fully populated, but is predominantly 0 for the rows where ndc is null.
 
 | Source table | Source column | Target column |
 |--------------|---------------|---------------|
