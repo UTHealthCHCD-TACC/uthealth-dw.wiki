@@ -8,6 +8,7 @@
 
 | Date Requested | Feature   | Status | Comment |
 | -------- | ------------- | ------- | ------- |
+| 11/20/24 | Add ndc, quantity, and unit to claim_detail | Added | 12/05/24
 | 06/23/23 | Add table_id_src to claim_diag | Added
 | 06/23/23 | Smush 3 bill type columns into 1 column | Added
 | 09/20/23 | Add claim_status to pharmacy_claims for Medicaid | Added
@@ -20,11 +21,20 @@
 
 # Changelog
 
-## 11/07/24
-Medicare National and Medicare Texas data for 2022 and 2023 have been loaded into Data Warehouse
-
-## 11/06/24
+## 12/05/24
 Medicare National and Medicare Texas raw data have been updated for 2022/2023 (pde files updated for 2021/2022)
+
+Additionally, Medicare National and Medicare Texas data for 2022 and 2023 have been loaded into Data Warehouse
+
+3 new columns have been added to the claim_detail table: `ndc`, `ndc_qty`, and `ndc_unit`. Rationale: there are ndc codes in the claims files that were previously left out of the data warehouse entirely. These columns are only populated for Medicare Texas/National - all other data sources are null.
+
+Note that ndc/ndc_unit even within Medicare are both sparely populated (~4-5%). ncd_unit is fully populated, but is predominantly 0 for the rows where ndc is null.
+
+| Source table | Source column | Target column |
+|--------------|---------------|---------------|
+| Inpatient / HHA / Hospice / SNF / Outpatient | ndc <br> ndc_qty <br> ndc_unit | rev_cntr_ide_ndc_upc_num <br> rev_cntr_ndc_qty <br> rev_cntr_ndc_qty_qlfr_cd |
+| Bcarrier | --none-- | Note: line_ndc_cd is a placeholder column (all null) |
+| DME | line_ndc_cd | ndc <br> Note: ndc qty/units do not exist in this table |
 
 ## 05/29/24 New billing_provider_type column added + provider_specialty column is now populated for Medicaid
 **Relevance: Medicaid**
