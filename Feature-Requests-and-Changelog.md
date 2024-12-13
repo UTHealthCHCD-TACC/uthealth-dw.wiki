@@ -21,6 +21,11 @@
 
 # Changelog
 
+## 12/13/24
+Truven raw data has been updated for 2022 (pay column populated) and 2023 (pay column not populated).
+
+Additionally, updated Truven data has been loaded into the Data Warehouse.
+
 ## 12/05/24
 Medicare National and Medicare Texas raw data have been updated for 2022/2023 (pde files updated for 2021/2022)
 
